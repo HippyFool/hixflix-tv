@@ -127,7 +127,36 @@ class SportApi {
   bool _loaded = false;
 
   Future<void> signIn(String username, String password) async {
-    final r = await _send('POST', '/api/login', body: {'username': username.trim(), 'password': password}, signedIn: false);
+    await _keep(await _send('POST', '/api/login', body: {'username': username.trim(), 'password': password}, signedIn: false));
+  }
+
+  /// Signs in without a password: HixFlix gives a Quick Connect code, and [approve] approves it as whoever is signed in
+  /// to Jellyfin on this TV. False when that can't be done, so the password has to be asked for instead.
+  Future<bool> signInWithTv(Future<bool> Function(String code) approve) async {
+    try {
+      final start = await _send('POST', '/api/tv/login/start', body: const {}, signedIn: false);
+      final d = start.data;
+      if (start.statusCode != 200 || d is! Map || d['id'] is! String || d['code'] is! String) return false;
+      if (!await approve(d['code'] as String)) return false;
+      await _keep(await _send('POST', '/api/tv/login/finish', body: {'id': d['id']}, signedIn: false));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// The HixFlix movie server's address, to fill in on the first screen. Null when HixFlix can't say.
+  Future<String?> movieServer() async {
+    try {
+      final d = (await _send('GET', '/api/tv/server', signedIn: false)).data;
+      final url = d is Map ? d['jellyfin'] : null;
+      return url is String && url.startsWith('https://') ? url : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _keep(Response<dynamic> r) async {
     if (r.statusCode != 200) throw SportProblem(_error(r) ?? 'Signing in didn\'t work. Try again in a minute.');
     for (final line in r.headers[HttpHeaders.setCookieHeader] ?? const <String>[]) {
       final pair = line.split(';').first.trim();

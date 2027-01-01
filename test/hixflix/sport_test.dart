@@ -41,6 +41,9 @@ class FakeApi extends SportApi {
   }
 
   @override
+  Future<bool> signInWithTv(Future<bool> Function(String code) approve) async => signedIn = await approve('1');
+
+  @override
   Future<List<SportChannel>> channels() async {
     if (!signedIn) throw const SportSignedOut();
     return [for (final id in ['a', 'b', 'c']) SportChannel.fromJson(channelJson(id))!];
@@ -108,6 +111,13 @@ void main() {
           q.response.headers.add('set-cookie', 'hixflix_sid=abc; Path=/; HttpOnly; Secure');
           return send(200, {'name': 'Patrick'});
         }
+        if (q.uri.path == '/api/tv/server') return send(200, {'jellyfin': 'https://movies.example'});
+        if (q.uri.path == '/api/tv/login/start') return send(200, {'id': 'i1', 'code': '246810'});
+        if (q.uri.path == '/api/tv/login/finish') {
+          if ((jsonDecode(body) as Map)['id'] != 'i1') return send(400, {'error': 'Ran out.'});
+          q.response.headers.add('set-cookie', 'hixflix_sid=abc; Path=/; HttpOnly; Secure');
+          return send(200, {'name': 'Patrick'});
+        }
         if (expired || q.headers.value('cookie') != 'hixflix_sid=abc') return send(401, {'error': 'not logged in'});
         if (q.uri.path == '/api/sport/channels') {
           return send(200, {'channels': [channelJson('7', type: 'mpegts'), {'name': 'no id'}, 5], 'problems': []});
@@ -131,6 +141,18 @@ void main() {
       expect(c.nextAt(DateTime.now())!.title, 'News 7');
       expect(await api.playUrl('7'), 'https://sport/x?id=7');
       expect(seen.last, 'GET /api/sport/play?id=7 hixflix_sid=abc 1');
+    });
+
+    test('the TV can sign itself in with a code, and nothing is kept if it doesn\'t approve', () async {
+      expect(await api.movieServer(), 'https://movies.example');
+      expect(await api.signInWithTv((_) async => false), isFalse);
+      expect(await api.signInWithTv((_) async => throw StateError('offline')), isFalse);
+      expect(store.cookie, isNull);
+      expect(seen.where((s) => s.contains('finish')), isEmpty);
+      String? approved;
+      expect(await api.signInWithTv((code) async => (approved = code) == '246810'), isTrue);
+      expect((approved, store.cookie), ('246810', 'hixflix_sid=abc'));
+      expect(await api.channels(), hasLength(1));
     });
 
     test('a session kept from last time is used, and forgotten once it runs out', () async {
@@ -221,6 +243,24 @@ void main() {
     }
     await t.pump();
     expect(player.played, hasLength(2));
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a signed-out page signs itself in, and asks for the password only if that fails', (t) async {
+    for (final ok in [true, false]) {
+      var asked = 0;
+      await t.pumpWidget(MaterialApp(
+        home: HixflixSportScreen(key: ValueKey(ok), api: FakeApi()..signedIn = false, approve: (_) async {
+          asked++;
+          return ok;
+        }),
+      ));
+      await t.pump(const Duration(seconds: 1));
+      await t.pump(const Duration(seconds: 1));
+      expect(asked, 1);
+      expect(find.text('Channel a'), ok ? findsOneWidget : findsNothing);
+      expect(find.text('Sign in to Sport'), ok ? findsNothing : findsOneWidget);
+    }
     await t.pumpWidget(const SizedBox());
   });
 

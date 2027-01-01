@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:server_core/server_core.dart';
 
 import '../auth/repositories/user_repository.dart';
 import '../ui/widgets/credential_field.dart';
@@ -20,12 +21,15 @@ String sportClock(DateTime t) =>
 
 /// The Sport page: every channel, with what's on. OK plays one.
 class HixflixSportScreen extends StatefulWidget {
-  const HixflixSportScreen({super.key, this.api, this.playerBuilder});
+  const HixflixSportScreen({super.key, this.api, this.playerBuilder, this.approve});
 
   final SportApi? api;
 
   /// Stands in for the real player in tests.
   final Widget Function(List<SportChannel> channels, int index)? playerBuilder;
+
+  /// Stands in for this TV's Jellyfin sign-in in tests.
+  final Future<bool> Function(String code)? approve;
 
   @override
   State<HixflixSportScreen> createState() => _HixflixSportScreenState();
@@ -38,6 +42,7 @@ class _HixflixSportScreenState extends State<HixflixSportScreen> {
   String? _problem;
   bool _signedOut = false;
   bool _watching = false;
+  bool _triedTv = false;
   Timer? _refresh;
 
   @override
@@ -67,11 +72,22 @@ class _HixflixSportScreenState extends State<HixflixSportScreen> {
         });
       }
     } on SportSignedOut {
+      // Once per visit: the TV vouches for itself, and only if that fails is the password asked for.
+      if (!_triedTv) {
+        _triedTv = true;
+        if (await _api.signInWithTv(widget.approve ?? _approve)) return mounted ? _load(quiet: quiet) : null;
+      }
       if (mounted) setState(() => _signedOut = true);
     } on SportProblem catch (e) {
       // A failed refresh leaves the list that's there alone.
       if (mounted && !quiet) setState(() => _problem = e.message);
     }
+  }
+
+  static Future<bool> _approve(String code) async {
+    final client = GetIt.instance<MediaServerClient>();
+    if (client.serverType != ServerType.jellyfin) return false;
+    return client.authApi.authorizeQuickConnect(code, userId: GetIt.instance<UserRepository>().currentUser?.id);
   }
 
   Future<void> _play(int index) async {

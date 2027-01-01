@@ -19,6 +19,7 @@ import '../../../data/services/media_server_client_factory.dart';
 import '../../../auth/services/server_discovery_service.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../platform/web_runtime_config.dart';
+import '../../../hixflix/sport_api.dart';
 import '../../../util/app_beta.dart';
 import '../../../util/focus/dpad_keys.dart';
 import '../../../util/platform_detection.dart';
@@ -144,6 +145,7 @@ class _ServerSelectScreenState extends State<ServerSelectScreen> {
     _additionSub = _serverRepo.additionState.listen(_onAdditionState);
     _loadServers();
     _startDiscovery();
+    SportApi().movieServer().then((address) => _hixflixServer = address);
   }
 
   /// A remote's select key does nothing until something holds focus, so the
@@ -801,13 +803,18 @@ class _ServerSelectScreenState extends State<ServerSelectScreen> {
   }
 
   bool _isAddDialogOpen = false;
+
+  /// HixFlix's own server, offered when none is saved yet.
+  String? _hixflixServer;
   VoidCallback? _diagnosticsAfterDialog;
 
   Future<void> _showAddServerDialog() async {
     if (_isAddDialogOpen) return;
     _isAddDialogOpen = true;
     _diagnosticsAfterDialog = null;
-    final defaultAddress = _webDefaultServerUrl;
+    final defaultAddress =
+        _webDefaultServerUrl ??
+        (_serverRepo.servers.isEmpty ? _hixflixServer : null);
     _addressController.text = defaultAddress ?? '';
     _addressController.selection = TextSelection.collapsed(
       offset: _addressController.text.length,
