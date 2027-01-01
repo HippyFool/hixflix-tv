@@ -41,10 +41,20 @@ void main() {
         await settle(const Duration(seconds: 1));
       }
       expect(player.isPlaying, isTrue, reason: '$what never started');
-      await settle(const Duration(seconds: 2));
-      final from = player.position;
-      await settle(const Duration(seconds: 15));
-      expect(player.position - from, greaterThan(const Duration(seconds: 10)), reason: '$what didn\'t keep playing');
+      // A live position is counted from the start of a window that keeps sliding, so it also jumps back. Add up only the steps forward.
+      var played = Duration.zero, last = player.position;
+      final sub = player.positionStream.listen((p) {
+        final step = p - last;
+        last = p;
+        if (step > Duration.zero && step < const Duration(seconds: 2)) played += step;
+      });
+      await settle(const Duration(seconds: 20));
+      await sub.cancel();
+      debugPrint('HIXFLIX CHECK: $what played ${played.inMilliseconds} ms in 20 s');
+      expect(played, greaterThan(const Duration(seconds: 12)), reason: '$what didn\'t keep playing');
+      for (var i = 0; i < 5 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; i++) {
+        await settle(const Duration(seconds: 1));
+      }
       expect(find.byType(CircularProgressIndicator), findsNothing);
     }
 

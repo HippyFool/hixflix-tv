@@ -14,6 +14,7 @@ Movies, shows, and everything that plays them are Moonfin's code, unchanged.
 
 ## Building
 `.github/workflows/hixflix.yml` tests it, builds `hixflix.apk`, opens it on an emulator, and plays two pretend channels.
+When all of that passes, the app is put at https://github.com/HippyFool/hixflix-tv/releases/download/test/hixflix.apk.
 There are no passwords or server keys in this repository, and none may be added: it is public.
 
 ## Taking in a newer Moonfin
