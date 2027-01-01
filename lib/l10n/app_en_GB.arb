@@ -82,7 +82,7 @@
     "@selectServer": {
         "description": "Button to navigate back to server selection"
     },
-    "appVersionFooter": "Moonfin version {version}",
+    "appVersionFooter": "HixFlix version {version}",
     "@appVersionFooter": {
         "description": "App version shown in footer",
         "placeholders": {
@@ -249,7 +249,7 @@
             }
         }
     },
-    "exitApp": "Exit Moonfin?",
+    "exitApp": "Exit HixFlix?",
     "@exitApp": {
         "description": "Title of exit confirmation dialog"
     },

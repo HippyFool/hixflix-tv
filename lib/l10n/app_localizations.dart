@@ -616,7 +616,7 @@ abstract class AppLocalizations {
   /// App version shown in footer
   ///
   /// In en, this message translates to:
-  /// **'Moonfin version {version}'**
+  /// **'HixFlix version {version}'**
   String appVersionFooter(String version);
 
   /// Section heading for previously saved servers
@@ -1606,7 +1606,7 @@ abstract class AppLocalizations {
   /// Title of exit confirmation dialog
   ///
   /// In en, this message translates to:
-  /// **'Exit Moonfin?'**
+  /// **'Exit HixFlix?'**
   String get exitApp;
 
   /// Body text of exit confirmation dialog

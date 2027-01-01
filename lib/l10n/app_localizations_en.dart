@@ -244,7 +244,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin version $version';
+    return 'HixFlix version $version';
   }
 
   @override
@@ -899,7 +899,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exitApp => 'Exit Moonfin?';
+  String get exitApp => 'Exit HixFlix?';
 
   @override
   String get exitAppConfirmation => 'Are you sure you want to exit?';
@@ -20723,7 +20723,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
 
   @override
   String appVersionFooter(String version) {
-    return 'Moonfin version $version';
+    return 'HixFlix version $version';
   }
 
   @override
@@ -21378,7 +21378,7 @@ class AppLocalizationsEnGb extends AppLocalizationsEn {
   }
 
   @override
-  String get exitApp => 'Exit Moonfin?';
+  String get exitApp => 'Exit HixFlix?';
 
   @override
   String get exitAppConfirmation => 'Are you sure you want to exit?';
