@@ -18,6 +18,8 @@
   window.fetch = async (input, init) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href), p = url.pathname;
     if (url.origin === location.origin) {
+      // Choosing a TV to play on is for phones.
+      if (p === '/api/sport/tvs') return reply(200, { tvs: [] });
       // A live channel: the TV's own player shows it, and the page's player closes again.
       if (p === '/api/sport/play') {
         tell({ do: 'channel', id: url.searchParams.get('id') });

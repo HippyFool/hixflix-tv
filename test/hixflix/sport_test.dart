@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moonfin/hixflix/remote.dart';
 import 'package:moonfin/hixflix/sport_api.dart';
 import 'package:moonfin/hixflix/sport_player_screen.dart';
 import 'package:moonfin/hixflix/sport_screen.dart';
@@ -191,6 +192,36 @@ void main() {
     expect(find.text('Channel b'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     expect(player.stops, 1);
+  });
+
+  testWidgets('a phone changes the channel and closes it, and it stops only once', (t) async {
+    expect(HixflixRemote.take({'ItemType': 'Movie', 'ItemId': 'x'}), isFalse);
+    final asked = <String>[], sub = HixflixRemote.channels.listen(asked.add);
+    expect(HixflixRemote.take({'ItemType': 'HixFlixChannel', 'ItemId': 'b'}), isTrue);
+    final api = FakeApi(), player = FakePlayer(), channels = await api.channels(), nav = GlobalKey<NavigatorState>();
+    await t.pumpWidget(MaterialApp(navigatorKey: nav, home: const Text('home')));
+    expect(HixflixRemote.closeSport, isNull);
+    nav.currentState!.push(
+      MaterialPageRoute<void>(builder: (_) => SportPlayerScreen(api: api, channels: channels, startIndex: 0, player: player)),
+    );
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(asked, ['b']);
+    expect(HixflixRemote.changeSport!('b'), isTrue);
+    await t.pump();
+    expect(HixflixRemote.changeSport!('b'), isTrue);
+    expect(HixflixRemote.changeSport!('gone'), isFalse);
+    await t.pump();
+    expect(player.played, ['https://x/a hls', 'https://x/b hls']);
+    expect(HixflixRemote.closeSport!(), isTrue);
+    expect(player.stops, 1);
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('home'), findsOneWidget);
+    expect(player.stops, 1);
+    expect(HixflixRemote.closeSport, isNull);
+    unawaited(sub.cancel());
   });
 
   testWidgets('a dropped channel comes back by itself, and says so if it never does', (t) async {

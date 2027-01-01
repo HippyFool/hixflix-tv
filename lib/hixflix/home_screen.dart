@@ -22,6 +22,7 @@ import '../util/app_exit.dart';
 import '../util/focus/dpad_keys.dart';
 import '../util/platform_detection.dart';
 import 'play_target.dart';
+import 'remote.dart';
 import 'sport_api.dart';
 import 'sport_player_screen.dart';
 import 'sport_screen.dart';
@@ -57,7 +58,11 @@ class _HixflixHomeScreenState extends State<HixflixHomeScreen> with RouteAware {
   InAppWebViewController? _page;
   String? _script, _cookie, _problem;
   bool _signIn = false, _loaded = false, _starting = false, _covered = false, _asked = false;
-  Timer? _slow, _startingTimer;
+  Timer? _slow, _startingTimer, _hello;
+  StreamSubscription<String>? _fromPhone;
+
+  /// Goes up with every channel a phone asks for, so that only the last one opens.
+  int _asks = 0;
 
   /// A new one makes a new page.
   int _try = 0;
@@ -66,12 +71,17 @@ class _HixflixHomeScreenState extends State<HixflixHomeScreen> with RouteAware {
   void initState() {
     super.initState();
     InlineBackInterceptor.push(_onBack, wouldHandle: _isOnTop);
+    _fromPhone = HixflixRemote.channels.listen(_onPhone);
+    // Jellyfin stops listing a screen it hasn't heard from in 15 minutes, and neither this page nor live sport talks to it.
+    _hello = Timer.periodic(const Duration(minutes: 5), (_) => _sayHello());
     _open();
   }
 
   @override
   void dispose() {
     InlineBackInterceptor.remove(_onBack);
+    _fromPhone?.cancel();
+    _hello?.cancel();
     _slow?.cancel();
     _startingTimer?.cancel();
     _focus.dispose();
@@ -200,6 +210,35 @@ class _HixflixHomeScreenState extends State<HixflixHomeScreen> with RouteAware {
   void _started() {
     _startingTimer?.cancel();
     if (mounted && _starting) setState(() => _starting = false);
+  }
+
+  Future<void> _sayHello() async {
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (state != null && state != AppLifecycleState.resumed) return;
+    if (!GetIt.instance.isRegistered<MediaServerClient>()) return;
+    try {
+      await GetIt.instance<MediaServerClient>().usersApi.getCurrentUser();
+    } catch (_) {
+      // Offline for now. The next one will do.
+    }
+  }
+
+  /// A phone chose a channel for this TV, or stopped it with an empty [id].
+  Future<void> _onPhone(String id) async {
+    if (id.isEmpty) {
+      _asks++;
+      HixflixRemote.closeSport?.call();
+      return;
+    }
+    if (HixflixRemote.changeSport?.call(id) ?? false) return;
+    // Back to this page first, which ends any movie or channel that's on.
+    final page = ModalRoute.of(context);
+    if (page != null) Navigator.of(context).popUntil((r) => r == page || r.isFirst);
+    _started();
+    // A movie lets go of the player only once its page has faded out.
+    final ask = ++_asks;
+    await Future<void>.delayed(const Duration(seconds: 1));
+    if (mounted && ask == _asks) await _channel(id);
   }
 
   Future<void> _channel(String id) async {

@@ -12,6 +12,7 @@ import 'package:flutter/widgets.dart'
         PageRoute,
         WidgetsBinding;
 
+import '../../hixflix/remote.dart';
 import '../../l10n/current_app_localizations.dart';
 import '../../ui/navigation/app_router.dart';
 import '../../ui/navigation/destinations.dart';
@@ -1587,6 +1588,7 @@ class SessionRepository {
 
     switch (command) {
       case 'playnow':
+        HixflixRemote.closeSport?.call();
         await _playRemoteItems(manager, items, startIndex, message, generation);
         break;
       case 'playnext':
@@ -1732,6 +1734,7 @@ class SessionRepository {
       case 'play':
         await manager.resume();
       case 'stop':
+        if (HixflixRemote.closeSport?.call() ?? false) return;
         await _stopRemotePlayback(manager);
       case 'seek':
         final seek = _durationFromTicks(message.seekPositionTicks);
@@ -1895,6 +1898,11 @@ class SessionRepository {
         final mode = message.arguments['ShuffleMode'];
         if (mode != null) {
           await _setShuffleMode(manager, mode);
+        }
+      case 'displaycontent':
+        if (HixflixRemote.take(message.arguments)) {
+          _wakeRemoteScreen();
+          _remoteNavigationGeneration++;
         }
       case 'gohome':
         _wakeRemoteScreen();

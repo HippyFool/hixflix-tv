@@ -10,6 +10,8 @@ Problems with this app belong here, not with Moonfin.
   `assets/hixflix/tv.js`, runs in the page: it moves a highlight with the remote, sizes things for a TV, and hands playing, live channels, trailers
   and typing to the app. Back closes what's open, then goes to the menu, then Home. Me > Player and TV settings opens Moonfin's own view, which also has
   the settings and switching user. Everything plays in Moonfin's player.
+- A phone can put a sport channel on, change it and stop it (`lib/hixflix/remote.dart`). The home server sends it through Jellyfin, as a
+  DisplayContent command with ItemType `HixFlixChannel`. The app is called "HixFlix TV" in Jellyfin's list of devices.
 - A **Sport** page in the menu of Moonfin's view (`lib/hixflix/`). It signs in to the HixFlix web app, lists its live channels with what's on, and plays them
   with the same native player that movies use. Up and Down change channel. Only the session is kept on the TV, never the password.
 - Push notifications and Moonfin's "new version" messages are off, because both are for Moonfin's own app.

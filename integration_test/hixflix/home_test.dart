@@ -10,6 +10,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:moonfin/di/injection.dart';
 import 'package:moonfin/hixflix/home_screen.dart';
+import 'package:moonfin/hixflix/remote.dart';
 import 'package:moonfin/hixflix/sport_api.dart';
 import 'package:moonfin/hixflix/sport_player_screen.dart';
 import 'package:moonfin/l10n/app_localizations.dart';
@@ -94,6 +95,18 @@ void main() {
     final said = await (await (await HttpClient().getUrl(Uri.parse('$_mock/api/said'))).close()).transform(utf8.decoder).join();
     expect(jsonDecode(said), contains('q'));
 
+    // A channel sent from a phone opens by itself, changes, and stops.
+    HixflixRemote.take({'ItemType': 'HixFlixChannel', 'ItemId': 'ts'});
+    await until(() => find.byType(SportPlayerScreen).evaluate().isNotEmpty, 'the phone\'s channel never opened');
+    await until(() => GetIt.instance<Media3PlayerBackend>().isPlaying, 'the phone\'s channel never played', seconds: 60);
+    HixflixRemote.take({'ItemType': 'HixFlixChannel', 'ItemId': 'hls'});
+    await settle(2);
+    expect(find.text('Test HLS'), findsWidgets);
+    await until(() => GetIt.instance<Media3PlayerBackend>().isPlaying, 'the phone\'s second channel never played', seconds: 60);
+    HixflixRemote.take({'ItemType': 'HixFlixChannel', 'ItemId': ''});
+    await until(() => find.byType(SportPlayerScreen).evaluate().isEmpty, 'the phone\'s Stop did nothing');
+    await settle(2);
+
     // Back goes to the menu, and then asks about leaving.
     final navigator = Navigator.of(t.element(find.byType(HixflixHomeScreen)));
     await navigator.maybePop();
@@ -102,6 +115,6 @@ void main() {
     await navigator.maybePop();
     await settle(3);
     expect(find.text('Exit'), findsWidgets);
-    debugPrint('HIXFLIX CHECK: the page, Play, a channel, typing and Back all work');
+    debugPrint('HIXFLIX CHECK: the page, Play, a channel, typing, a phone and Back all work');
   });
 }

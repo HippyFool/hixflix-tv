@@ -10,6 +10,7 @@ import 'package:playback_core/playback_core.dart';
 import '../playback/media3_player_backend.dart';
 import '../ui/screensaver/screensaver_controller.dart';
 import '../util/focus/dpad_keys.dart';
+import 'remote.dart';
 import 'sport_api.dart';
 import 'sport_screen.dart';
 
@@ -110,6 +111,9 @@ class _SportPlayerScreenState extends State<SportPlayerScreen> with WidgetsBindi
   String? _problem;
   int _failures = 0;
 
+  /// Closed from a phone, and so already stopped. Stopping again once the page has faded out could stop what plays next.
+  bool _closed = false;
+
   /// Goes up with every start, so an answer for a channel you've already left is ignored.
   int _run = 0;
 
@@ -119,6 +123,8 @@ class _SportPlayerScreenState extends State<SportPlayerScreen> with WidgetsBindi
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    HixflixRemote.closeSport = _close;
+    HixflixRemote.changeSport = _changeTo;
     _screensaver(true);
     _subs.addAll([
       _player.playing.listen((playing) {
@@ -144,6 +150,8 @@ class _SportPlayerScreenState extends State<SportPlayerScreen> with WidgetsBindi
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (HixflixRemote.closeSport == _close) HixflixRemote.closeSport = null;
+    if (HixflixRemote.changeSport == _changeTo) HixflixRemote.changeSport = null;
     _run++;
     for (final t in [_hide, _retry, _steady, _stall]) {
       t?.cancel();
@@ -153,7 +161,7 @@ class _SportPlayerScreenState extends State<SportPlayerScreen> with WidgetsBindi
     }
     _screensaver(false);
     // The server holds a tuner for as long as the channel is open.
-    unawaited(_player.stop());
+    if (!_closed) unawaited(_player.stop());
     super.dispose();
   }
 
@@ -221,7 +229,7 @@ class _SportPlayerScreenState extends State<SportPlayerScreen> with WidgetsBindi
   }
 
   void _onDrop([String? why]) {
-    if (!mounted || _away || _retry != null || _problem != null) return;
+    if (!mounted || _away || _closed || _retry != null || _problem != null) return;
     _steady?.cancel();
     _stall?.cancel();
     final wait = sportRetryDelay(++_failures);
@@ -244,6 +252,34 @@ class _SportPlayerScreenState extends State<SportPlayerScreen> with WidgetsBindi
     _failures = 0;
     _showInfo();
     _start();
+  }
+
+  /// Asked for from a phone. Whatever is open over this, such as a dialog, goes too.
+  bool _close() {
+    final route = mounted ? ModalRoute.of(context) : null;
+    if (route == null || !route.isActive || _closed) return false;
+    _closed = true;
+    _run++;
+    for (final x in [_retry, _steady, _stall]) {
+      x?.cancel();
+    }
+    unawaited(_player.stop());
+    Navigator.of(context)
+      ..popUntil((r) => r == route)
+      ..pop();
+    return true;
+  }
+
+  bool _changeTo(String id) {
+    final index = widget.channels.indexWhere((c) => c.id == id);
+    if (!mounted || _closed || _away || index < 0) return false;
+    if (index != _index || _problem != null) {
+      setState(() => _index = index);
+      _failures = 0;
+      _start();
+    }
+    _showInfo();
+    return true;
   }
 
   void _showInfo() {
