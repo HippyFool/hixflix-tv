@@ -10,7 +10,7 @@ class AppLocalizationsHe extends AppLocalizations {
   AppLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'פילר';
@@ -16396,12 +16396,12 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'שנות ה-$year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'לפני $year';
   }
 
   @override
@@ -16411,17 +16411,17 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'פחות מ-$duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return 'מ-$from עד $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'מעל $duration';
   }
 
   @override
@@ -18576,10 +18576,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get settingsLivePreview => 'תצוגה מקדימה חיה';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'הסתר הגדרות';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'הצג הגדרות';
 
   @override
   String settingsPreviewShowsOn(String screen) {

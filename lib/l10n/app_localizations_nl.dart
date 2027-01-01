@@ -10,7 +10,7 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -16719,12 +16719,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Jaren $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Vóór $year';
   }
 
   @override
@@ -16734,17 +16734,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Korter dan $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from tot $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Langer dan $duration';
   }
 
   @override
@@ -18958,10 +18958,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsLivePreview => 'Livevoorbeeld';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Instellingen verbergen';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Instellingen tonen';
 
   @override
   String settingsPreviewShowsOn(String screen) {

@@ -10,7 +10,7 @@ class AppLocalizationsYue extends AppLocalizations {
   AppLocalizationsYue([String locale = 'yue']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => '填充集';
@@ -6130,7 +6130,7 @@ class AppLocalizationsYue extends AppLocalizations {
   String get notificationChannelMessages => '伺服器訊息';
 
   @override
-  String get notificationChannelWatchParty => '觀影派對';
+  String get notificationChannelWatchParty => '觀看派對';
 
   @override
   String get notificationChannelRecordings => '錄影';
@@ -17983,10 +17983,10 @@ class AppLocalizationsYue extends AppLocalizations {
   String get settingsLivePreview => '即時預覽';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => '隱藏設定';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => '顯示設定';
 
   @override
   String settingsPreviewShowsOn(String screen) {
@@ -19647,7 +19647,7 @@ class AppLocalizationsYueCn extends AppLocalizationsYue {
   AppLocalizationsYueCn() : super('yue_CN');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => '填充集';
@@ -35572,6 +35572,36 @@ class AppLocalizationsYueCn extends AppLocalizationsYue {
   String get seerrStatusPilot => '试播集';
 
   @override
+  String seerrReleasedDecade(int year) {
+    return '$year 年代';
+  }
+
+  @override
+  String seerrReleasedBefore(int year) {
+    return '早于 $year 年';
+  }
+
+  @override
+  String seerrMinimumValue(int value) {
+    return '$value+';
+  }
+
+  @override
+  String seerrRuntimeUnder(String duration) {
+    return '少于 $duration';
+  }
+
+  @override
+  String seerrRuntimeBetween(String from, String to) {
+    return '$from 至 $to';
+  }
+
+  @override
+  String seerrRuntimeOver(String duration) {
+    return '超过 $duration';
+  }
+
+  @override
   String get subtitleHdrSeparate => '独立 HDR 样式';
 
   @override
@@ -37629,6 +37659,12 @@ class AppLocalizationsYueCn extends AppLocalizationsYue {
   String get settingsLivePreview => '实时预览';
 
   @override
+  String get settingsHide => '隐藏设置';
+
+  @override
+  String get settingsShow => '显示设置';
+
+  @override
   String settingsPreviewShowsOn(String screen) {
     return '将在 $screen 预览中显示';
   }
@@ -39290,7 +39326,7 @@ class AppLocalizationsYueHk extends AppLocalizationsYue {
   AppLocalizationsYueHk() : super('yue_HK');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => '填充集';
@@ -57212,6 +57248,12 @@ class AppLocalizationsYueHk extends AppLocalizationsYue {
 
   @override
   String get settingsLivePreview => '即時預覽';
+
+  @override
+  String get settingsHide => '隱藏設定';
+
+  @override
+  String get settingsShow => '顯示設定';
 
   @override
   String settingsPreviewShowsOn(String screen) {

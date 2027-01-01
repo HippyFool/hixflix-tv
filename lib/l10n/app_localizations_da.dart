@@ -10,7 +10,7 @@ class AppLocalizationsDa extends AppLocalizations {
   AppLocalizationsDa([String locale = 'da']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -16635,12 +16635,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year\'erne';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Før $year';
   }
 
   @override
@@ -16655,7 +16655,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from til $to';
   }
 
   @override
@@ -18857,10 +18857,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingsLivePreview => 'Forhåndsvisning i realtid';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Skjul indstillinger';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Vis indstillinger';
 
   @override
   String settingsPreviewShowsOn(String screen) {

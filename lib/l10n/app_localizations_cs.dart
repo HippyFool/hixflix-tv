@@ -10,7 +10,7 @@ class AppLocalizationsCs extends AppLocalizations {
   AppLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -16744,12 +16744,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year. léta';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Před rokem $year';
   }
 
   @override
@@ -16759,17 +16759,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Kratší než $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from až $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Delší než $duration';
   }
 
   @override
@@ -19018,10 +19018,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingsLivePreview => 'Živý náhled';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Skrýt nastavení';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Zobrazit nastavení';
 
   @override
   String settingsPreviewShowsOn(String screen) {

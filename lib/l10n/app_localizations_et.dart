@@ -10,7 +10,7 @@ class AppLocalizationsEt extends AppLocalizations {
   AppLocalizationsEt([String locale = 'et']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Täidedstext';
@@ -16652,12 +16652,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year. aastad';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Enne $year. aastat';
   }
 
   @override
@@ -16667,17 +16667,17 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Alla $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from kuni $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Üle $duration';
   }
 
   @override
@@ -18876,10 +18876,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get settingsLivePreview => 'Reaalajas eelvaade';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Peida seaded';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Kuva seaded';
 
   @override
   String settingsPreviewShowsOn(String screen) {

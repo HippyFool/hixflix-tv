@@ -116,6 +116,7 @@ class Destinations {
   static const rommAccount = '/romm-account';
 
   // Live TV
+  static const hixflixSport = '/hixflix-sport';
   static const liveTv = '/live-tv';
   static const liveTvGuide = '/live-tv/guide';
   static const liveTvSchedule = '/live-tv/schedule';

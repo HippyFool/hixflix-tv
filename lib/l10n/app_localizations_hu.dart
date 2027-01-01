@@ -10,7 +10,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -16780,12 +16780,12 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Évtized: $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return '$year előtt';
   }
 
   @override
@@ -16795,17 +16795,17 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return '$duration alatt';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from és $to között';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return '$duration felett';
   }
 
   @override
@@ -19011,10 +19011,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingsLivePreview => 'Élő előnézet';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Beállítások elrejtése';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Beállítások megjelenítése';
 
   @override
   String settingsPreviewShowsOn(String screen) {

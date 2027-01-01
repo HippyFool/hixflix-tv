@@ -853,6 +853,14 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
           current: _isActive(Destinations.allFavorites),
           onSelect: () => goTop(Destinations.allFavorites),
         ),
+      if (!kidsMode)
+        NavEntry(
+          id: 'hixflix-sport',
+          label: 'Sport',
+          icon: Icons.sports_football_rounded,
+          current: _isActive(Destinations.hixflixSport),
+          onSelect: () => goTop(Destinations.hixflixSport),
+        ),
       if (_showLiveTvButton)
         NavEntry(
           id: 'livetv',
@@ -1572,6 +1580,23 @@ class _LeftSidebarState extends State<LeftSidebar> with RouteAware {
                       }
                       _markNavigationAwayFromSidebar();
                       context.navigateTopLevel(Destinations.allFavorites);
+                    },
+                  ),
+                if (!kidsMode)
+                  _SidebarItem(
+                    key: const ValueKey('sidebar-hixflix-sport'),
+                    icon: Icons.sports_football_rounded,
+                    label: 'Sport',
+                    baseColor: nextMainSidebarColor(),
+                    showLabel: _showLabels,
+                    onPressed: () {
+                      _onNavigate();
+                      if (_isActive(Destinations.hixflixSport)) {
+                        _exitSidebarToContent();
+                        return;
+                      }
+                      _markNavigationAwayFromSidebar();
+                      context.navigateTopLevel(Destinations.hixflixSport);
                     },
                   ),
                 if (showLiveTv)

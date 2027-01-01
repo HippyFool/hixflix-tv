@@ -10,7 +10,7 @@ class AppLocalizationsEo extends AppLocalizations {
   AppLocalizationsEo([String locale = 'eo']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Plenigaĵo';
@@ -16647,12 +16647,12 @@ class AppLocalizationsEo extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year-aj jaroj';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Antaŭ $year';
   }
 
   @override
@@ -16662,17 +16662,17 @@ class AppLocalizationsEo extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Malpli ol $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from ĝis $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Pli ol $duration';
   }
 
   @override
@@ -18871,10 +18871,10 @@ class AppLocalizationsEo extends AppLocalizations {
   String get settingsLivePreview => 'Rekta antaŭrigardo';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Kaŝi agordojn';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Montri agordojn';
 
   @override
   String settingsPreviewShowsOn(String screen) {

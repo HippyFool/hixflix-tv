@@ -10,7 +10,7 @@ class AppLocalizationsTh extends AppLocalizations {
   AppLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'ตอนเสริม';
@@ -16525,12 +16525,12 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'ทศวรรษ $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'ก่อนปี $year';
   }
 
   @override
@@ -16540,17 +16540,17 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'น้อยกว่า $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from ถึง $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'มากกว่า $duration';
   }
 
   @override
@@ -18730,10 +18730,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsLivePreview => 'ตัวอย่างสด';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'ซ่อนการตั้งค่า';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'แสดงการตั้งค่า';
 
   @override
   String settingsPreviewShowsOn(String screen) {

@@ -10,7 +10,7 @@ class AppLocalizationsTe extends AppLocalizations {
   AppLocalizationsTe([String locale = 'te']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'ఫిల్లర్';
@@ -16758,12 +16758,12 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$yearల దశకం';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return '$year కంటే ముందు';
   }
 
   @override
@@ -16773,17 +16773,17 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return '$duration కంటే తక్కువ';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from నుంచి $to వరకు';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return '$duration కంటే ఎక్కువ';
   }
 
   @override
@@ -18987,10 +18987,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get settingsLivePreview => 'లైవ్ ప్రివ్యూ';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'సెట్టింగ్‌లను దాచు';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'సెట్టింగ్‌లను చూపు';
 
   @override
   String settingsPreviewShowsOn(String screen) {

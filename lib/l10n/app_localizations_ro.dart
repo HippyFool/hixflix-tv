@@ -10,7 +10,7 @@ class AppLocalizationsRo extends AppLocalizations {
   AppLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -16848,12 +16848,12 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Anii $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Înainte de $year';
   }
 
   @override
@@ -16863,17 +16863,17 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Sub $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return 'Între $from și $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Peste $duration';
   }
 
   @override
@@ -19114,10 +19114,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingsLivePreview => 'Previzualizare în timp real';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Ascunde setările';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Arată setările';
 
   @override
   String settingsPreviewShowsOn(String screen) {

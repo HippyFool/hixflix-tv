@@ -10,7 +10,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -16636,12 +16636,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Thập niên $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Trước $year';
   }
 
   @override
@@ -16651,17 +16651,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Dưới $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from đến $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Trên $duration';
   }
 
   @override
@@ -18861,10 +18861,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLivePreview => 'Xem trước trực tiếp';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Ẩn cài đặt';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Hiện cài đặt';
 
   @override
   String settingsPreviewShowsOn(String screen) {

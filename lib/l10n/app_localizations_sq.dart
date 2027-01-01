@@ -10,7 +10,7 @@ class AppLocalizationsSq extends AppLocalizations {
   AppLocalizationsSq([String locale = 'sq']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Mbushës';
@@ -16787,12 +16787,12 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Vitet $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Para vitit $year';
   }
 
   @override
@@ -16802,17 +16802,17 @@ class AppLocalizationsSq extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Nën $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return 'Nga $from në $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Mbi $duration';
   }
 
   @override
@@ -19028,10 +19028,10 @@ class AppLocalizationsSq extends AppLocalizations {
   String get settingsLivePreview => 'Parapamje drejtpërdrejt';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Fshih cilësimet';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Shfaq cilësimet';
 
   @override
   String settingsPreviewShowsOn(String screen) {

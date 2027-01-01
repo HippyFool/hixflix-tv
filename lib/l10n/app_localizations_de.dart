@@ -10,7 +10,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler-Folge';
@@ -16870,17 +16870,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Unter $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from bis $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Über $duration';
   }
 
   @override
@@ -19108,10 +19108,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLivePreview => 'Live-Vorschau';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Einstellungen ausblenden';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Einstellungen anzeigen';
 
   @override
   String settingsPreviewShowsOn(String screen) {
@@ -20823,7 +20823,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get displayRewatchRowSubtitle =>
-      'Zeile „Noch einmal ansehen“ in den Startseitenbereichen anzeigen';
+      'Zeile „Noch einmal ansehen“ in den Startseitenbereichen anzeigen.';
 
   @override
   String get rewatchSortDescription =>

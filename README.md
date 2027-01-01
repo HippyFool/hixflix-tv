@@ -1,3 +1,5 @@
+> **This is HixFlix TV, a modified version of Moonfin.** What's different is in [HIXFLIX.md](HIXFLIX.md). The rest of this page is Moonfin's own.
+
 <h1 align="center">Moonfin</h1>
 <h3 align="center">Premium Jellyfin, Emby, Plex & Silo client for mobile, tablet, desktop, TV, and web</h3>
 

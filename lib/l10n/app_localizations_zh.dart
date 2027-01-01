@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => '原创剧情';
@@ -15884,12 +15884,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year 年代';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return '早于 $year 年';
   }
 
   @override
@@ -15899,17 +15899,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return '少于 $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from 至 $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return '超过 $duration';
   }
 
   @override
@@ -17969,10 +17969,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLivePreview => '实时预览';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => '隐藏设置';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => '显示设置';
 
   @override
   String settingsPreviewShowsOn(String screen) {
@@ -19633,7 +19633,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => '填充';
@@ -37609,6 +37609,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsLivePreview => '即時預覽';
+
+  @override
+  String get settingsHide => '隱藏設定';
+
+  @override
+  String get settingsShow => '顯示設定';
 
   @override
   String settingsPreviewShowsOn(String screen) {

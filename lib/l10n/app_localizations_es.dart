@@ -10,7 +10,7 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Relleno';
@@ -16835,12 +16835,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Años $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Antes de $year';
   }
 
   @override
@@ -16850,17 +16850,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Menos de $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return 'De $from a $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Más de $duration';
   }
 
   @override
@@ -19084,10 +19084,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsLivePreview => 'Vista previa en directo';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Ocultar ajustes';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Mostrar ajustes';
 
   @override
   String settingsPreviewShowsOn(String screen) {
@@ -20869,7 +20869,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   AppLocalizationsEs419() : super('es_419');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerMixed => 'Mixto';
@@ -32657,6 +32657,36 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get seerrStatusPilot => 'Piloto';
 
   @override
+  String seerrReleasedDecade(int year) {
+    return 'Años $year';
+  }
+
+  @override
+  String seerrReleasedBefore(int year) {
+    return 'Antes de $year';
+  }
+
+  @override
+  String seerrMinimumValue(int value) {
+    return '$value+';
+  }
+
+  @override
+  String seerrRuntimeUnder(String duration) {
+    return 'Menos de $duration';
+  }
+
+  @override
+  String seerrRuntimeBetween(String from, String to) {
+    return 'De $from a $to';
+  }
+
+  @override
+  String seerrRuntimeOver(String duration) {
+    return 'Más de $duration';
+  }
+
+  @override
   String get subtitleHdrSeparate => 'Estilo de HDR independiente';
 
   @override
@@ -33931,6 +33961,12 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get bookReaderControlsStayVisible =>
       'Los controles permanecen visibles';
+
+  @override
+  String get settingsHide => 'Ocultar configuración';
+
+  @override
+  String get settingsShow => 'Mostrar configuración';
 
   @override
   String settingsPreviewCollectionsOffInHomeRows(
@@ -35313,7 +35349,7 @@ class AppLocalizationsEsAr extends AppLocalizationsEs {
   AppLocalizationsEsAr() : super('es_AR');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Relleno';
@@ -52128,6 +52164,36 @@ class AppLocalizationsEsAr extends AppLocalizationsEs {
   String get seerrStatusPilot => 'Piloto';
 
   @override
+  String seerrReleasedDecade(int year) {
+    return 'Años $year';
+  }
+
+  @override
+  String seerrReleasedBefore(int year) {
+    return 'Antes de $year';
+  }
+
+  @override
+  String seerrMinimumValue(int value) {
+    return '$value+';
+  }
+
+  @override
+  String seerrRuntimeUnder(String duration) {
+    return 'Menos de $duration';
+  }
+
+  @override
+  String seerrRuntimeBetween(String from, String to) {
+    return 'De $from a $to';
+  }
+
+  @override
+  String seerrRuntimeOver(String duration) {
+    return 'Más de $duration';
+  }
+
+  @override
   String get subtitleHdrSeparate => 'Estilo separado para HDR';
 
   @override
@@ -54341,6 +54407,12 @@ class AppLocalizationsEsAr extends AppLocalizationsEs {
   String get settingsLivePreview => 'Vista previa en vivo';
 
   @override
+  String get settingsHide => 'Ocultar ajustes';
+
+  @override
+  String get settingsShow => 'Mostrar ajustes';
+
+  @override
   String settingsPreviewShowsOn(String screen) {
     return 'Se ve en la vista previa de $screen';
   }
@@ -56048,7 +56120,7 @@ class AppLocalizationsEsAr extends AppLocalizationsEs {
 
   @override
   String get displayRewatchRowSubtitle =>
-      'Muestra la fila Volver a ver en las secciones de Inicio';
+      'Muestra la fila Volver a ver en las secciones de Inicio.';
 
   @override
   String get rewatchSortDescription =>
@@ -56115,7 +56187,7 @@ class AppLocalizationsEsDo extends AppLocalizationsEs {
   AppLocalizationsEsDo() : super('es_DO');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerMixed => 'Mixto';
@@ -67796,6 +67868,36 @@ class AppLocalizationsEsDo extends AppLocalizationsEs {
   String get seerrStatusPilot => 'Piloto';
 
   @override
+  String seerrReleasedDecade(int year) {
+    return 'Años $year';
+  }
+
+  @override
+  String seerrReleasedBefore(int year) {
+    return 'Antes de $year';
+  }
+
+  @override
+  String seerrMinimumValue(int value) {
+    return '$value+';
+  }
+
+  @override
+  String seerrRuntimeUnder(String duration) {
+    return 'Menos de $duration';
+  }
+
+  @override
+  String seerrRuntimeBetween(String from, String to) {
+    return 'De $from a $to';
+  }
+
+  @override
+  String seerrRuntimeOver(String duration) {
+    return 'Más de $duration';
+  }
+
+  @override
   String get subtitleHdrSeparate => 'Estilo HDR independiente';
 
   @override
@@ -69066,6 +69168,12 @@ class AppLocalizationsEsDo extends AppLocalizationsEs {
   @override
   String get bookReaderControlsStayVisible =>
       'Los controles permanecen visibles';
+
+  @override
+  String get settingsHide => 'Ocultar configuración';
+
+  @override
+  String get settingsShow => 'Mostrar configuración';
 
   @override
   String settingsPreviewCollectionsOffInHomeRows(
@@ -70447,7 +70555,7 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
   AppLocalizationsEsMx() : super('es_MX');
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Relleno';
@@ -87281,6 +87389,36 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
   String get seerrStatusPilot => 'Piloto';
 
   @override
+  String seerrReleasedDecade(int year) {
+    return 'Años $year';
+  }
+
+  @override
+  String seerrReleasedBefore(int year) {
+    return 'Antes de $year';
+  }
+
+  @override
+  String seerrMinimumValue(int value) {
+    return '$value+';
+  }
+
+  @override
+  String seerrRuntimeUnder(String duration) {
+    return 'Menos de $duration';
+  }
+
+  @override
+  String seerrRuntimeBetween(String from, String to) {
+    return 'De $from a $to';
+  }
+
+  @override
+  String seerrRuntimeOver(String duration) {
+    return 'Más de $duration';
+  }
+
+  @override
   String get subtitleHdrSeparate => 'Estilo independiente para HDR';
 
   @override
@@ -89502,6 +89640,12 @@ class AppLocalizationsEsMx extends AppLocalizationsEs {
 
   @override
   String get settingsLivePreview => 'Vista previa en vivo';
+
+  @override
+  String get settingsHide => 'Ocultar configuración';
+
+  @override
+  String get settingsShow => 'Mostrar configuración';
 
   @override
   String settingsPreviewShowsOn(String screen) {

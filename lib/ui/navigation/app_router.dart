@@ -74,6 +74,7 @@ import '../screens/livetv/live_tv_recordings_screen.dart';
 import '../screens/livetv/live_tv_schedule_screen.dart';
 import '../screens/livetv/live_tv_screen.dart';
 import '../screens/livetv/live_tv_series_recordings_screen.dart';
+import '../../hixflix/sport_screen.dart';
 import '../screens/playback/audio_player_screen.dart';
 import '../screens/playback/book_reader_screen.dart';
 import '../screens/playback/external_player_host_screen.dart';
@@ -253,7 +254,8 @@ final appRouter = GoRouter(
     if (getIt<UserPreferences>().get(UserPreferences.kidsModeEnabled) &&
         (path.startsWith('/admin') ||
             path.startsWith('/seerr') ||
-            path.startsWith('/live-tv'))) {
+            path.startsWith('/live-tv') ||
+            path == Destinations.hixflixSport)) {
       return Destinations.home;
     }
 
@@ -679,6 +681,12 @@ final appRouter = GoRouter(
                 ),
         );
       },
+    ),
+
+    // HixFlix Sport
+    GoRoute(
+      path: Destinations.hixflixSport,
+      builder: (context, state) => const HixflixSportScreen(),
     ),
 
     // Live TV

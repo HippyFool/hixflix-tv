@@ -10,7 +10,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => '필러';
@@ -16108,12 +16108,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year년대';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return '$year년 이전';
   }
 
   @override
@@ -16123,17 +16123,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return '$duration 미만';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from~$to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return '$duration 초과';
   }
 
   @override
@@ -18231,10 +18231,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLivePreview => '실시간 미리보기';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => '설정 숨기기';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => '설정 표시';
 
   @override
   String settingsPreviewShowsOn(String screen) {

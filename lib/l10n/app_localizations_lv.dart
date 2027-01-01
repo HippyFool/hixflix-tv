@@ -10,7 +10,7 @@ class AppLocalizationsLv extends AppLocalizations {
   AppLocalizationsLv([String locale = 'lv']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Papildsērija';
@@ -16751,12 +16751,12 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year. gadi';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Pirms $year. gada';
   }
 
   @override
@@ -16766,17 +16766,17 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Mazāk nekā $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return 'No $from līdz $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Vairāk nekā $duration';
   }
 
   @override
@@ -19001,10 +19001,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get settingsLivePreview => 'Tiešais priekšskatījums';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Paslēpt iestatījumus';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Rādīt iestatījumus';
 
   @override
   String settingsPreviewShowsOn(String screen) {

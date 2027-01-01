@@ -10,7 +10,7 @@ class AppLocalizationsKk extends AppLocalizations {
   AppLocalizationsKk([String locale = 'kk']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Филлер';
@@ -16746,12 +16746,12 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$year-жылдар';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return '$year жылдан бұрын';
   }
 
   @override
@@ -16761,17 +16761,17 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return '$duration-тан кем';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from – $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return '$duration-тан астам';
   }
 
   @override
@@ -18985,10 +18985,10 @@ class AppLocalizationsKk extends AppLocalizations {
   String get settingsLivePreview => 'Тікелей алдын ала қарау';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Баптауларды жасыру';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Баптауларды көрсету';
 
   @override
   String settingsPreviewShowsOn(String screen) {

@@ -1562,6 +1562,24 @@ class _TopToolbarState extends State<TopToolbar> with RouteAware {
                   ),
                 ),
               ],
+              if (!kidsMode) ...[
+                _gap(),
+                _orderButton(
+                  order: (order++).toDouble(),
+                  child: ExpandableIconButton(
+                    key: const ValueKey('toolbar_hixflix_sport'),
+                    selected: _isActive(Destinations.hixflixSport),
+                    forceExpanded: alwaysExpanded,
+                    icon: Icons.sports_football_rounded,
+                    label: 'Sport',
+                    baseColor: nextNavColor(),
+                    onPressed: () {
+                      if (_isActive(Destinations.hixflixSport)) return;
+                      context.navigateTopLevel(Destinations.hixflixSport);
+                    },
+                  ),
+                ),
+              ],
               if (showLiveTv) ...[
                 _gap(),
                 _orderButton(

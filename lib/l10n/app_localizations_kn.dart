@@ -10,7 +10,7 @@ class AppLocalizationsKn extends AppLocalizations {
   AppLocalizationsKn([String locale = 'kn']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'ಫಿಲ್ಲರ್';
@@ -16767,12 +16767,12 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return '$yearರ ದಶಕ';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return '$yearಕ್ಕಿಂತ ಮೊದಲು';
   }
 
   @override
@@ -16782,17 +16782,17 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return '$duration ಕ್ಕಿಂತ ಕಡಿಮೆ';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from ರಿಂದ $to ವರೆಗೆ';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return '$duration ಕ್ಕಿಂತ ಹೆಚ್ಚು';
   }
 
   @override
@@ -19010,10 +19010,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingsLivePreview => 'ಲೈವ್ ಪೂರ್ವವೀಕ್ಷಣೆ';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೋರಿಸಿ';
 
   @override
   String settingsPreviewShowsOn(String screen) {

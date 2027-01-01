@@ -10,7 +10,7 @@ class AppLocalizationsEl extends AppLocalizations {
   AppLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Filler';
@@ -1676,7 +1676,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String resumeFrom(String position) {
-    return 'Βιογραφικό από $position';
+    return 'Συνέχεια από $position';
   }
 
   @override
@@ -4666,7 +4666,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get nextUpAndQueuing => 'Επόμενο Up & ουρά';
 
   @override
-  String get nextUpDisplay => 'Επόμενη Επόμενη Εμφάνιση';
+  String get nextUpDisplay => 'Εμφάνιση επόμενου επεισοδίου';
 
   @override
   String get extended => 'Εκτεταμένη';
@@ -4697,7 +4697,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get resumeAndSkip => 'Βιογραφικό & Παράλειψη';
+  String get resumeAndSkip => 'Συνέχεια & Παράλειψη';
 
   @override
   String get resumeRewind => 'Επαναφορά κατά τη συνέχιση';
@@ -6785,7 +6785,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get submitRequest => 'Υποβολή Αίτησης';
 
   @override
-  String get allSeasons => 'Όλες τις εποχές';
+  String get allSeasons => 'Όλοι οι κύκλοι';
 
   @override
   String get seerrSeriesContinuing =>
@@ -16900,12 +16900,12 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String seerrReleasedDecade(int year) {
-    return '${year}s';
+    return 'Δεκαετία $year';
   }
 
   @override
   String seerrReleasedBefore(int year) {
-    return 'Before $year';
+    return 'Πριν από το $year';
   }
 
   @override
@@ -16915,17 +16915,17 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String seerrRuntimeUnder(String duration) {
-    return 'Under $duration';
+    return 'Κάτω από $duration';
   }
 
   @override
   String seerrRuntimeBetween(String from, String to) {
-    return '$from to $to';
+    return '$from έως $to';
   }
 
   @override
   String seerrRuntimeOver(String duration) {
-    return 'Over $duration';
+    return 'Πάνω από $duration';
   }
 
   @override
@@ -19153,10 +19153,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingsLivePreview => 'Ζωντανή προεπισκόπηση';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Απόκρυψη ρυθμίσεων';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Εμφάνιση ρυθμίσεων';
 
   @override
   String settingsPreviewShowsOn(String screen) {

@@ -10,7 +10,7 @@ class AppLocalizationsFi extends AppLocalizations {
   AppLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get appTitle => 'Moonfin';
+  String get appTitle => 'HixFlix';
 
   @override
   String get animeMarkerFiller => 'Täytejakso';
@@ -143,7 +143,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get loginForbidden =>
-      'Tätä tiliä ei voi kirjata sisään tällä hetkellä. Se saattaa olla sallittujen käyttöaikojen ulkopuolella, lukittu tai poistettu käytöstä. Yritä myöhemmin uudelleen tai pyydä apua järjestelmänvalvojalta.';
+      'Tämä tili ei voi kirjautua sisään juuri nyt. Se saattaa olla sallittujen tuntiensa ulkopuolella, lukittu tai poistettu käytöstä. Yritä myöhemmin uudelleen tai pyydä apua järjestelmänvalvojalta.';
 
   @override
   String quickConnectUnavailable(String detail) {
@@ -589,7 +589,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get recommendationSystemSubtitle =>
-      'Käytä Moonfin Recommends paikalliskirjastoalgoritmia, mediapalvelimesi Server Recommends -toimintoa tai verkossa olevan TMDb:n samankaltaisuusmittareita. Huomaa: Verkkosuositukset vaativat Seerr integraation.';
+      'Käytä Moonfin Recommends paikalliskirjastoalgoritmia, mediapalvelimesi Server Recommends -toimintoa tai online TMDb:n samankaltaisuusmittareita. Huomautus: Online suositukset vaativat Seerr integraation.';
 
   @override
   String get recommendationSystemMoonfin => 'Moonfin Suosittelee';
@@ -707,7 +707,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glassQualitySubtitle =>
-      'Automaattisesti valitsee parhaan lasitehosteen tälle laitteelle. Täysi pakottaa aidon sumennuksen; Vähennetty käyttää kevyttä lasia, joka säästää GPU tehoa.';
+      'Automaattinen valitsee parhaan lasiefektin tälle laitteelle. Täysi pakottaa aidon sumennuksen; Vähennetty käyttää kevyttä lasia, joka säästää GPU tehoa.';
 
   @override
   String get glassQualityAuto => 'Auto';
@@ -723,7 +723,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get performanceModeSubtitle =>
-      'Automaattisesti mittaa tämän laitteen ja pidättelee niitä, joissa on vähän muistia, mikä pitää vähemmän kuvia muistissa ja jättää trailerit pysyviksi kuviksi. Tulee täysimääräisesti voimaan seuraavalla käynnistyksellä.';
+      'Automaattisesti mittaa tämän laitteen ja pidättelee muistiltaan vähäisiä, mikä pitää vähemmän kuvia muistissa ja jättää trailerit still kuviksi. Tulee täysimääräisesti voimaan seuraavalla käynnistyksellä.';
 
   @override
   String get performanceModeAuto => 'Auto';
@@ -767,7 +767,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get keyboardStyleDescription =>
-      'Natiivi käyttää televisiosi omaa näppäimistöä. Klassinen on alkuperäinen Moonfin-näppäimistö. Lasi on huurrettu paneeli suuremmilla näppäimillä. Telakoitu täyttää ruudun alareunan ja näyttää kirjoittamasi tekstin näppäimien yläpuolella.';
+      'Natiivi käyttää televisiosi omaa näppäimistöä. Klassinen on alkuperäinen Moonfin näppäimistö. Lasi on huurrettu paneeli suuremmilla näppäimillä. Telakoitu täyttää ruudun alaosan ja näyttää kirjoittamasi asian näppäimien yläpuolella.';
 
   @override
   String get keyboardStyleNative => 'Natiivi';
@@ -826,7 +826,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get theme8BitHeroSubtitle =>
-      'Retrohenkinen pikseligrafiikkatyyli, jossa on paksu väripaletti, rosoiset reunat, voimakkaat varjot ja pikselifontti';
+      'Retropikselitaidetyyli paksulla paletilla, lohkomaisilla reunoilla, tarkoilla pudotusvarjoilla ja pikselifontilla';
 
   @override
   String get embyConnectSignInSubtitle =>
@@ -1329,7 +1329,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get nothingMatchesSection =>
-      'Tähän osioon ei löydy vielä mitään. Kokeile toista välilehteä tai palaa asiaan kirjaston synkronoinnin päätyttyä.';
+      'Tähän osioon ei löydy vielä mitään. Kokeile toista välilehteä tai palaa asiaan kirjaston synkronoinnin valmistuttua.';
 
   @override
   String get audiobooks => 'Äänikirjat';
@@ -2651,7 +2651,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get noBookmarksYet =>
-      'Ei kirjanmerkkejä vielä.\nNapauta kirjanmerkkikuvaketta lukiessasi tallentaaksesi sijaintisi.';
+      'Ei kirjanmerkkejä vielä.\nNapauta kirjanmerkki kuvaketta lukiessasi tallentaaksesi sijaintisi.';
 
   @override
   String get noTableOfContentsAvailable =>
@@ -3634,7 +3634,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get seasonalFollowerPointerDescription =>
-      'Juhlapäivän symboli, kuten Halloweenin planchette, korvaa hiiren osoittimen Home-sivulla';
+      'Juhlapyhän somiste, kuten Halloween aiheinen laatta, korvaa hiiren osoittimen Etusivulla';
 
   @override
   String get seasonalRow => 'Lomateema rivi';
@@ -3758,7 +3758,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsScrollWheelActionDescription =>
-      'Valitse, mitä hiiren rullan pyörittäminen videon päällä tekee toiston aikana.';
+      'Valitse mitä hiiren rullan vierittäminen videon päällä tekee toiston aikana.';
 
   @override
   String get scrollWheelActionOff => 'Pois';
@@ -3870,7 +3870,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get trickplayPauseWhileScrubbingSubtitle =>
-      'Toisto keskeytyy, kun siirryt kohtaan, ja jatkuu, kun painat toistopainiketta. Poista tämä asetus käytöstä, jotta toisto jatkuu ja siirryt suoraan uuteen kohtaan';
+      'Toisto keskeytetään haettaessa ja sitä jatketaan, kun painat toistoa. Poista tämä käytöstä jatkaaksesi toistoa ja siirtyäksesi suoraan uuteen kohtaan';
 
   @override
   String get showDescriptionOnPause => 'Näytä kuvaus tauon aikana';
@@ -3906,7 +3906,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get playerSwipeSeekDescription =>
-      'Kun ohjauspainikkeet ovat piilossa, pyyhkäise soittimessa vasemmalle tai oikealle siirtyäksesi edelliseen tai seuraavaan kappaleeseen';
+      'Pyyhkäise soittimella vasemmalle tai oikealle siirtyäksesi taakse tai eteen, kun säätimet on piilotettu';
 
   @override
   String get invertGestureIndicators => 'Käännä eleiden ilmaisimet';
@@ -3930,7 +3930,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get osdButtonsSectionDescription =>
-      'Toistotoiminnot ovat aina näkyvissä. Kaikki alla oleva on sinun valintasi, ja jokaisella laitteella on oma luettelonsa.';
+      'Toiston säätimet näytetään aina. Kaikki sen alapuolella on sinusta kiinni, ja jokainen laitelaji pitää yllä omaa luetteloaan.';
 
   @override
   String get detailButtons => 'Toimintopainikkeet';
@@ -3941,18 +3941,18 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get detailButtonsSectionDescription =>
-      'Toisto on aina etusijalla, ja lukitut painikkeet näkyvät aina. Kaikki muu on sinun päätettävissäsi, ja jokaisella laitteella on oma luettelonsa.';
+      'Toisto on aina ensin ja lukitut painikkeet näytetään aina. Kaikki muu on sinusta kiinni, ja jokainen laitelaji pitää yllä omaa luetteloaan.';
 
   @override
   String get actionButtonsOnScreen => 'Näytön Toimintopainikkeet';
 
   @override
   String get actionButtonsOnScreenDescription =>
-      'Määritä, kuinka monta toimintopainiketta näkyy ennen kuin ne piilotetaan Lisää toimintoja -valikkoon.';
+      'Muokkaa sitä, kuinka monta toimintapainiketta näkyy ennen siirtymistä Lisää toimintoja valikkoon.';
 
   @override
   String get actionButtonsOnScreenCappedDescription =>
-      'Stage sovelluksessa on enintään 5 painiketta, Quick Lookissa 6 ja Frostissa 5 tai 6 näytöstä riippuen. Loput löytyvät lisää kohdasta.';
+      'Stage näyttää enintään 5 painiketta, Quick Look 6 ja Frost 5 tai 6 näytöstä riippuen. Loput ovat Lisää alta.';
 
   @override
   String get actionButtonsOnScreenAuto => 'Auto (Oletusasetus)';
@@ -3972,7 +3972,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get detailMetadataSectionDescription =>
-      'Voit ottaa metatietokohteet käyttöön tai poistaa ne käytöstä sekä määrittää niiden näkyvän järjestyksen tietonäytöllä. Jokaisella laitetyypillä on oma luettelonsa.';
+      'Ota metatietoalkioita käyttöön tai pois päältä ja järjestä niiden näkymäjärjestys tieto näytöllä. Jokainen laitelaji pitää yllä omaa listaansa.';
 
   @override
   String get detailMetadataYear => 'Julkaisuvuosi';
@@ -4016,7 +4016,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get detailSectionsScreenDescription =>
-      'Luettelossa näkyvät vain ne osiot, jotka nykyisessä ”Tiedot”-näytön tyylissä voidaan näyttää. Yhden osion piilottaminen piilottaa sen kaikissa tyyleissä, joissa se esiintyy.';
+      'Vain nykyisen Yksityiskohdat näytystyylin näyttämät osiot on lueteltu. Yhden piilottaminen piilottaa sen jokaisessa tyylissä, jossa se on.';
 
   @override
   String get detailSectionGroupHeader => 'Header';
@@ -4251,7 +4251,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get buttonOrderHint =>
-      'Vaihda järjestystä nuolinäppäimillä. Kaukosäätimellä vasen ja oikea nuoli siirtävät korostettua painiketta. Kun poistat jonkin painikkeen valinnasta, se siirtyy muiden alle.';
+      'Käytä nuolia järjestyksen vaihtamiseen. Kaukosäätimellä vasen ja oikea siirtävät korostettua painiketta. Yhden poistaminen käytöstä siirtää sen muiden alapuolelle.';
 
   @override
   String get buttonShownInSyncPlayGroup =>
@@ -4400,7 +4400,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsMaxAudioChannelsDescription =>
-      'Määritä äänilaitteistosi kanavien enimmäismäärä. Tämän rajan ylittävät monikanavavirrat alasmiksataan tai transkoodataan.';
+      'Määritä ääniasetustesi enimmäiskanavamäärä. Monikanavaiset virrat, jotka ylittävät tämän rajan, miksataan alas tai transkoodataan.';
 
   @override
   String get settingsMaxAudioChannelsAuto =>
@@ -4468,7 +4468,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsAudioDelayPassthroughDescription =>
-      'Tämä asetus koskee kaikkia videoita, joiden ääni välitetään televisioon tai vahvistimeen. Negatiivinen arvo aikaistaa äänen toistoa.';
+      'Käytetään jokaiseen videoon, kun ääni siirretään televisioon tai vahvistimeen. Negatiivinen toistaa äänen aikaisemmin.';
 
   @override
   String get settingsAudioPassthroughModeDisabled =>
@@ -4484,14 +4484,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsAudioPassthroughSystemNote =>
-      'Apple laitteesi päättää itse, mikä ääni välitetään vahvistimeesi muuttamattomana. DTS- ja TrueHD-ääniformaatit dekoodataan aina ensin laitteessa.';
+      'Apple laitteesi päättää itse, mikä ääni saapuu vastaanottimellesi koskemattomana. DTS ja TrueHD puretaan aina laitteessa ensin.';
 
   @override
   String get settingsAudioPassthroughOutput => 'Passthrough Output';
 
   @override
   String get settingsAudioPassthroughOutputDescription =>
-      'Pakkaa bittivirrat HDMI-yhteyttä varten. Kokeile App Packer -sovellusta, jos signaalin läpivienti ei toimi tai toimii epävakaasti tällä laitteella.';
+      'Pakkaa bittivirrat HDMI linkkiin. Kokeile sovelluspakkaajaa, jos siirtoääni on mykkä tai pätkii tällä laitteella.';
 
   @override
   String get settingsAudioPassthroughOutputPlatform =>
@@ -4700,7 +4700,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get subtitleStyleDescription =>
-      'Tyyliasetukset (koko, väri, offset) koskevat tekstipohjaisia tekstityksiä (SRT, VTT, TTML). ASS/SSA tekstitykset käyttävät omaa upotettua tyyliään, ellei \"ASS/SSA Direct Play\" ole poistettu käytöstä. Bittikarttatekstitystä (PGS, DVB, VobSub) ei voi muokata uudelleen.';
+      'Tyyliasetukset (koko, väri, siirtymä) koskevat tekstipohjaisia tekstityksiä (SRT, VTT, TTML). ASS/SSA tekstitykset käyttävät omia upotettuja tyylejään, ellei \"ASS/SSA Suoratoisto\" ole kytketty pois päältä. Bittikarttatekstityksiä (PGS, DVB, VobSub) ei voi muotoilla uudelleen.';
 
   @override
   String get defaultSubtitleLanguage => 'Tekstityksen oletuskieli';
@@ -4710,7 +4710,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get subtitleDownloadLanguagesDescription =>
-      'Kielet, joilla hakua suoritetaan tekstityksiä ladattaessa, enintään 5. Järjestelmä etsii automaattisesti yhtä kieltä, joka valitaan oletustekstityskielesi tai videon kielen joukosta.';
+      'Kielet, joista etsitään tekstityksiä ladattaessa, enintään 5. Hakee automaattisesti yhtä kieltä, joka on valittu oletustekstityskielestä tai videosta.';
 
   @override
   String get preferredSecondarySubtitleLanguage =>
@@ -4718,7 +4718,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get secondarySubtitlesEnabledSubtitle =>
-      'Näytä toinen tekstitysraita samanaikaisesti. Tekstitysvalikossa kysytään tällöin ensin, kumman raidan haluat ensisijaiseksi ja kumman toissijaiseksi.';
+      'Näytä toinen tekstityskraita samanaikaisesti. Tekstityskorvake kysyy sen jälkeen ensisijaista tai toissijaista raitaa ensin';
 
   @override
   String get defaultToNoSubtitles => 'Oletuksena Ei tekstityksiä';
@@ -4793,7 +4793,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get subtitleModeForeignDescription =>
-      'Ottaa tekstitykset käyttöön automaattisesti, jos oletusääniraita on vieraskielinen.';
+      'Kytkee tekstityksen automaattisesti päälle, jos oletusääniraita on vieraalla kielellä.';
 
   @override
   String get subtitleModeForcedDescription =>
@@ -4904,12 +4904,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String resetProfileDescription(String profile) {
-    return 'Tämä poistaa $profile profiilin palvelimelta ja palauttaa kaikki tämän laitteen synkronoidut asetukset oletusarvoihinsa.';
+    return 'Tämä poistaa $profile profiilin palvelimelta ja palauttaa kaikki tämän laitteen synkronoidut asetukset takaisin oletuksiksi.';
   }
 
   @override
   String get resetGlobalProfileDescription =>
-      'Tämä poistaa kaikki palvelimelle tallennetut profiilit ja palauttaa kaikki tällä laitteella synkronoidut asetukset oletusarvoihinsa.';
+      'Tämä poistaa jokaisen tallennetun profiilin palvelimelta ja palauttaa jokaisen synkronoidun asetuksen tällä laitteella takaisin oletukseensa.';
 
   @override
   String profileReset(String profile) {
@@ -4921,7 +4921,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get resetRatingsDescription =>
-      'Tämä palauttaa kaikki asetukset oletusarvoihinsa, mukaan lukien näytettävät lähteet ja niiden näyttöjärjestyksen.';
+      'Tämä palauttaa kaikki arvosteluasetukset oletusarvoihinsa, mukaan lukien sen, mitkä lähteet näkyvät ja missä järjestyksessä ne ilmestyvät.';
 
   @override
   String get ratingsReset => 'Palauta arviot oletusarvoihin.';
@@ -4991,7 +4991,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get downloadLocationLimitedByAndroid =>
-      'Android sallii Moonfinin kirjoittaa vain niihin kansioihin, jotka se omistaa, eikä tässä laitteessa ole irrotettavaa tallennustilaa. Ota yllä oleva ”Tallenna Lataukset-kansioon” -vaihtoehto käyttöön, jotta lataukset tallennetaan paikkaan, johon muut sovellukset pääsevät käsiksi.';
+      'Android antaa Moonfinin kirjoittaa vain omiin kansioihinsa, eikä tällä laitteella ole irrotettavaa tallennustilaa. Ota käyttöön yllä oleva Tallenna Lataukset kansioon asetus, jotta lataukset tallentuvat paikkaan, johon muut sovellukset pääsevät.';
 
   @override
   String get saveToDownloadsFolder => 'Tallenna Lataukset Kansioon';
@@ -5014,7 +5014,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get changeDownloadLocationDescription =>
-      'Uudet lataukset tallennetaan valittuun kansioon. Nykyiset lataukset pysyvät nykyisessä paikassaan, ja niitä voidaan hallita tallennusasetuksista.';
+      'Uudet lataukset tallennetaan valittuun kansioonsa. Olemassa olevat lataukset pysyvät nykyisessä sijainnissaan ja niitä voidaan hallita Tallennustila asetuksista.';
 
   @override
   String get confirm => 'Vahvista';
@@ -5029,7 +5029,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get saveToDownloadsFolderDescription =>
-      'Ladattu media tallennetaan laitteesi Downloads/Moonfin kansioon. Nämä tiedostot näkyvät muille sovelluksille, kuten galleriallesi tai musiikkisoittimellesi.\n\nNykyiset lataukset säilyvät nykyisessä paikassaan.';
+      'Ladattu media tallennetaan laitteesi Downloads/Moonfin kansioon. Nämä tiedostot näkyvät muille sovelluksille, kuten gallerialle tai musiikkisoittimelle.\n\nOlemassa olevat lataukset säilyvät nykyisessä sijainnissaan.';
 
   @override
   String get transcodingTimeRemainingUnavailable =>
@@ -5161,7 +5161,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mergeLibrariesByTypeDescription =>
-      'Kun monipalvelinkirjastot ovat käytössä, näytetään yksi elokuvakirjasto ja yksi TV-sarjakirjasto kaikille palvelimille. Teos, jota on useilla palvelimilla, näkyy luettelossa vain kerran.';
+      'Kun monipalvelinkirjastot ovat päällä, näytä yksi Elokuvat kirjasto ja yksi TV Sarjat kirjasto kaikille palvelimille. Usean palvelimen hallussa oleva nimike luetellaan kerran.';
 
   @override
   String mergedServerCount(int count) {
@@ -5204,11 +5204,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get libraryStyleDescription =>
-      '”Classic” on alkuperäinen otsikkopalkki, jossa on kuvakepainikkeet. ”Modern”-tilassa haku sekä nimikoidut lajittelu-, ryhmittely- ja suodatuspainikkeet on sijoitettu yhteen palkkiin. ”Docked”-tilassa hallintapainikkeet ja kirjaimet siirretään sivupaneeliin.';
+      'Klassinen on alkuperäinen ylätunniste kuvakepainikkeilla. Moderni sijoittaa haun sekä nimikoidut lajittelu-, ryhmittely- ja suodatinpainikkeet yhdelle riville. Kiinnitetty siirtää säätimet ja kirjaimet sivupaneeliin.';
 
   @override
   String get libraryStyleDescriptionPhone =>
-      '”Classic” on alkuperäinen otsikkopalkki, jossa on kuvakepainikkeet. ”Modern” lisää hakukentän alle nimikoidut lajittelu-, ryhmittely- ja suodatuspainikkeet. ”Docked” sijoittaa hallintapainikkeet palkkiin näytön alareunaan.';
+      'Classic on alkuperäinen ylätunniste kuvakepainikkeilla. Modern lisää nimikoidut lajittelu-, ryhmittely- ja suodatus sirut haun alle. Docked pitää säätimet näytön alareunassa olevassa palkissa.';
 
   @override
   String get libraryStyleClassic => 'Classic';
@@ -5224,7 +5224,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bookLibraryStyleDescription =>
-      '”Classic” on alkuperäinen hyllyvalikoima, joka sijaitsee esillä olevan teoksen alla. ”Reading Room” näyttää etusivulla suuria kortteja, joissa on tiedot parhaillaan lukemastasi teoksesta. ”Bookstore” esittelee koko kirjaston ruudukkomuodossa.';
+      'Classic on alkuperäiset hyllyt esitellyn nimen alla. Reading Room johtaa sillä mitä luet suurilla korteilla. Bookstore selaa koko kirjastoa ruudukossa.';
 
   @override
   String get bookLibraryStyleClassic => 'Classic';
@@ -5240,7 +5240,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get musicLibraryStyleDescription =>
-      'Classic-näkymässä näkyvät alkuperäiset rivit ”Jump Back In” -kortin alla. Quick Access -näkymä avautuu ruudukolla, jossa näkyvät viimeisimmät albumisi ja soittolistasi. Immersive-näkymä avautuu sillä albumilla, jota olet parhaillaan kuuntelemassa.';
+      'Classic on alkuperäiset rivit Hyppää takaisin kortin alla. Quick Access alkaa ruudukolla viimeaikaisista albumeistasi ja soittolistoistasi. Immersive johtaa albumilla jota kuuntelet.';
 
   @override
   String get musicLibraryStyleClassic => 'Classic';
@@ -5315,7 +5315,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get groupItemsIntoCollectionsDialogMessage =>
-      'Jotta voit käyttää tätä asetusta, varmista, että kirjaston näyttöasetuksissa Jellyfin tai Emby palvelimellasi on käytössä \"Ryhmittele elokuvat kokoelmiin\" ja/tai \"Ryhmittele sarjat kokoelmiin\".';
+      'Jotta tätä asetusta voidaan käyttää, varmista, että kirjaston Näyttöasetuksissa Jellyfin- tai Emby palvelimellasi on otettu käyttöön \"Ryhmittele elokuvat kokoelmiksi\" ja/tai \"Ryhmittele sarjat kokoelmiksi\" kirjastoasetukset.';
 
   @override
   String get libraryVisibility => 'Kirjaston näkyvyys';
@@ -5339,7 +5339,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get libraryOrderDescription =>
-      'Kirjastosi näkyvät tässä järjestyksessä kohdassa ”Omat mediat”, äskettäin lisättyjen rivien joukossa sekä navigointipalkissa. Järjestys tallennetaan palvelintilillesi, joten myös muut sovellukset, joihin kirjaudut sisään, käyttävät sitä.';
+      'Kirjastosi näkyvät tässä järjestyksessä Oma Mediassa, äskettäin lisätyissä riveissä ja navigointipalkissa. Järjestys tallennetaan palvelintilillesi, joten muut sovellukset, joihin kirjaudut, käyttävät sitä myös.';
 
   @override
   String get libraryOrderTvHint =>
@@ -5498,7 +5498,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mediaBarNewMovieDaysDescription =>
-      'Kuinka kauan elokuva pysyy uutena sen julkaisun jälkeen. Elokuvat päätyvät palvelimille usein vasta jonkin aikaa julkaisunsa jälkeen, joten varaa niille enemmän aikaa kuin sarjojen jaksoille.';
+      'Kuinka kauan elokuva pysyy uutena sen julkaisun jälkeen. Teatterielokuvat saapuvat usein palvelimille jonkin aikaa julkaisunsa jälkeen, joten anna sille enemmän aikaa kuin jaksoille.';
 
   @override
   String get mediaBarNewMovieDetail => 'Näytä Slogan';
@@ -5757,7 +5757,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get pinResetFailed =>
-      'Palvelimen PIN-koodia ei voitu poistaa. Jos se on edelleen asetettuna, pyydä palvelimen järjestelmänvalvojaa poistamaan se.';
+      'Palvelimen PIN koodia ei voitu tyhjentää. Jos se on edelleen asetettu, pyydä palvelimen ylläpitöä poistamaan se.';
 
   @override
   String get requirePinToAccess => 'Vaadi PIN koodi päästäksesi tilillesi';
@@ -5819,11 +5819,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sleepAfterIdleDescriptionAndroid =>
-      'Sulje Moonfin, kun olet ollut näin kauan painamatta mitään painiketta, jotta television oma näytönsäästäjä ja lepotila voivat ottaa ohjat. Kaikki keskeytetyt toistot pysäytetään ensin, jolloin niiden jatkokohta säilyy.';
+      'Sulje Moonfin tämän pitkän ajan jälkeen ilman painikkeen painallusta, jotta television oma näytönsäästäjä ja uniajastin voivat käynnistyä. Kaikki keskeytetyt pysäytetään ensin, joten niiden jatkamiskohta säilyy.';
 
   @override
   String get sleepAfterIdleDescriptionAppleTv =>
-      'Kun näytöllä ei ole tapahtunut mitään pitkään aikaan, näyttö palaa Apple TV:n omaan näytönsäästäjään ja lepotilaan. Moonfin pysyy auki, joten voit jatkaa juuri siitä, mihin jäit.';
+      'Tämän pitkän napinpainalluksettoman ajan jälkeen palauta näyttö takaisin Apple TV:n omalle näytönsäästäjälle ja nukkumistoiminnolle. Moonfin pysyy avoimena, joten voit jatkaa suoraan siitä, mihin jäit.';
 
   @override
   String get maxAgeRating => 'Max ikäluokitus';
@@ -6231,7 +6231,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get notificationsNewEpisodesDescription =>
-      'Elokuvat ilmoitetaan aina. Katsomasi sarjat ovat niitä, jotka olet merkinnyt suosikeiksi tai joiden katsomisen olet aloittanut.';
+      'Elokuvat ilmoittavat aina. Katsomasi sarjat ovat suosikkejasi tai olet aloittanut ne.';
 
   @override
   String get notificationsNewEpisodesAll => 'Kaikki sarjat';
@@ -6588,7 +6588,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String seerrGetDifferentReleaseConfirm(String service, String release) {
-    return '$service poistaa $release latausohjelmasta, estää sen lataamisen uudelleen ja etsii toisen julkaisun.';
+    return '$service poistaa julkaisun $release latausasiakkaasta, estää sen, ettei sitä haeta uudelleen, ja etsii toista julkaisua.';
   }
 
   @override
@@ -6683,7 +6683,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get removeFailedRequestRefused =>
-      'Pyyntöä ei poistettu. Sitä yritettiin uudelleen, tai osa siitä saapui perille.';
+      'Pyyntöä ei poistettu. Se yritettiin uudelleen tai osa siitä saapui.';
 
   @override
   String removeOthersFailedRequestForTitle(String title, String name) {
@@ -6745,7 +6745,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get seerrSeriesMatchFailed =>
-      'Sonarr ei löytänyt tälle sarjalle vastaavuutta tai palvelua ei saatu yhteyttä. Yritä uudelleen tai tarkista sarja Seerr palvelusta.';
+      'Sonarr ei löytänyt osumaa tälle sarjalle tai sitä ei tavoitettu. Yritä uudelleen tai tarkista sarja Seerrissä.';
 
   @override
   String get advancedOptions => 'Lisäasetukset';
@@ -6918,7 +6918,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get issueReportSharedWithTracker =>
-      'Vain sinä ja järjestelmänvalvojat voivat nähdä ilmoituksesi Silossa. Se lähetetään myös nimesi kera järjestelmänvalvojien käyttämään vikaseurantajärjestelmään.';
+      'Vain sinä ja ylläpitäjät näette raporttisi Silossa. Se lähetetään nimesi kanssa myös ylläpitäjien käyttämään seurantajärjestelmään.';
 
   @override
   String get issueReported => 'Ongelma ilmoitettu';
@@ -6955,7 +6955,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get deleteSiloIssueConfirm =>
-      'Poistetaanko tämä ongelma? Sen raportit ja aikajana poistetaan. Kaikki ongelmanseurantajärjestelmässä olevat kopiot säilyvät.';
+      'Poistetaanko tämä ongelma? Sen raportit ja aikajana poistetaan. Kopiot ongelmanseurannassa säilyvät.';
 
   @override
   String get issueReportDisabled =>
@@ -7278,7 +7278,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminPremiereNoteLiveTv =>
-      'Live TV vaatii Emby Premiere -tilauksen. Ilman sitä palvelin ei tuo kanavia eikä tallenna mitään.';
+      'Live TV tarvitsee Emby Premiere -tilauksen. Ilman sitä palvelin ei tuo kanavia tai nauhoita mitään.';
 
   @override
   String get adminPremiereNoteBackups =>
@@ -7363,7 +7363,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String adminEmbyRestoreConfirm(String name) {
-    return 'Palautetaanko $name? Tämä korvaa tämän palvelimen kirjastot, asetukset, käyttäjät ja salasanat, ja palvelin sammuu, kun toimenpide on valmis. Saatat joutua käynnistämään sen uudelleen itse.';
+    return 'Palautetaanko $name? Se korvaa tämän palvelimen kirjastot, asetukset, käyttäjät ja salasanat, ja palvelin sammuu kun se on valmis. Saatat joutua käynnistämään sen uudelleen itse.';
   }
 
   @override
@@ -7498,7 +7498,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminLiveTvEmbyGuideSelectLineup =>
-      'Valitse ohjelmatarjonta. Jos luettelossa ei ole yhtään vaihtoehtoa, tarkista postinumero. Ohjelmatarjontaan tarvitaan Emby Premiere.';
+      'Valitse ohjelmaopas. Jos yhtään ei näy, tarkista postinumero. Ohjelmaoppaat vaativat Emby Premieren.';
 
   @override
   String get adminLiveTvWakeServer => 'Herätä palvelin tallennuksia varten';
@@ -7512,7 +7512,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminLiveTvChannelsEmpty =>
-      'Kanavia ei ole vielä näkyvissä. Ne näkyvät tässä, kun viritin on asennettu ja palvelin on tuonut kanavansa.';
+      'Ei kanavia vielä. Ne näkyvät täällä heti, kun viritin on määritetty ja palvelin on tuonut sen kanavat.';
 
   @override
   String get adminTranscodingHwaAdvanced => 'Edistynyt';
@@ -7581,7 +7581,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminNetworkingExternalDomainHelp =>
-      'Etäyhteyksiä varten käytettävä verkkotunnus tai dynaaminen DNS-nimi ilman protokollaa tai porttia. Mukautettu varmenne tarvitsee tämän tiedon.';
+      'Verkkotunnus tai dynaaminen DNS nimi etäyhteyksiä varten, ilman protokollaa tai porttia. Mukautettu varmenne tarvitsee sitä.';
 
   @override
   String get adminNetworkingUpnp =>
@@ -7620,7 +7620,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminStreamingStreamLimitHelp =>
-      'Kuinka monta videota voidaan toistaa samanaikaisesti palvelimella. Arvo 0 tarkoittaa, ettei rajoitusta ole.';
+      'Montako videota palvelimella voi pyertyä samanaikaisesti. 0 tarkoittaa ei rajoitusta.';
 
   @override
   String get adminSyncJobsConversions => 'Muuntotyöt';
@@ -7677,7 +7677,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminDatabaseCacheSizeHelp =>
-      'Kuinka suuren osan kustakin tietokantatiedostosta palvelin säilyttää muistissa. Suurempi arvo voi nopeuttaa palvelinta. Muutos astuu voimaan uudelleenkäynnistyksen jälkeen.';
+      'Paljonko palvelinpitää kutakin tietokantatiedostoa muistissa. Enemmän voi tehdä palvelimesta nopeamman. Tulee voimaan uudelleenkäynnistyksen jälkeen.';
 
   @override
   String get adminDatabaseOptimize =>
@@ -7692,7 +7692,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminDatabaseAnalysisLimitHelp =>
-      'Kuinka monta riviä kustakin indeksistä optimointivaihe lukee. Suurempi rivimäärä parantaa suorituskykyä, mutta voi hidastaa järjestelmän sammuttamista.';
+      'Noin kuinka monta riviä kustakin indeksistä optimointivaihe lukee. Useammat rivit toimivat paremmin, mutta voivat hidastaa sammutuksia.';
 
   @override
   String get adminDatabaseVacuum =>
@@ -7700,7 +7700,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminDatabaseVacuumHelp =>
-      'Rakentaa tietokantatiedoston uudelleen niin, että se vie mahdollisimman vähän tilaa, mikä voi parantaa suorituskykyä. Palvelinta ei voi käyttää tämän prosessin aikana, eikä sen etenemistä näy, joten älä sulje sitä väkisin. Se sammuu itsestään kyseisen käynnistyksen jälkeen.';
+      'Rakentaa tietokantatiedoston uudelleen niin, että se vie mahdollisimman vähän tilaa, mikä voi auttaa suorituskyvyssä. Palvelinta ei voi käyttää sen suhteessa eikä se näytä edistymistä, joten älä pakota sitä sulkeutumaan. Se kytkeytyy itsestään takaisin pois päältä kyseisen käynnistyksen jälkeen.';
 
   @override
   String get adminDrawerCinemaIntros => 'Elokuvateatteri-introt';
@@ -7765,7 +7765,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminCinemaIntrosCodecPathHelp =>
-      'Videokansio. Ennen pääelokuvaa toistetaan video, jonka tiedostonimi vastaa videokoodekkia, äänikoodekkia, ääniprofiilia tai tiettyä tunnistetta.';
+      'Videosisältöinen kansio. Sellainen, jonka tiedostonimi vastaa videokoodekkia, äänikoodekkia, ääniprofiilia tai tunnistetta, toistetaan ennen pääelokuvaa.';
 
   @override
   String get adminDrawerDlna => 'DLNA';
@@ -7813,7 +7813,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminCameraUploadPathHelp =>
-      'Jätä kenttä tyhjäksi, jos haluat käyttää oletuskansiota. Mukautettu kansio on myös lisättävä kirjastoksi.';
+      'Jätä tyhjäksi käyttääksesi oletuskansiota. Mukautettu kansio on lisättävä myös kirjastoksi.';
 
   @override
   String get adminCameraUploadSubfolders =>
@@ -7902,7 +7902,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminPremiereNote =>
-      'Vaatii Emby Premiere -sovelluksen. Palvelin tallentaa tämän asetuksen, mutta ei ota sitä käyttöön, ennen kuin Premiere on aktiivinen.';
+      'Vaatii Emby Premieren. Palvelin säilyttää tämän asetuksen, mutta ei käytä sitä ennen kuin Premiere on aktiivinen.';
 
   @override
   String adminExternalIdLabel(String name) {
@@ -7929,11 +7929,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminPlaybackHwAccelWarning =>
-      'Laitteistokiihdytys voi toimia epävakaasti joissakin järjestelmissä. Pidä käyttöjärjestelmä ja näytönohjaimen ajurit ajan tasalla, ja aseta tämä asetus takaisin arvoon ”Ei mitään”, jos videon toisto keskeytyy.';
+      'Laitteistokiihdytys voi olla epävakaa joissakin järjestelmissä. Pidä käyttöjärjestelmä ja näytönohjaimen ajurit ajan tasalla, ja aseta tämä takaisin Ei mitään -asetukselle, jos videon toisto pysähtyy.';
 
   @override
   String get adminLibMetadataChangeHelp =>
-      'Metatietoasetusten muutokset koskevat uutta sisältöä. Jos haluat päivittää olemassa olevaa sisältöä, päivitä se sen tietosivulta tai päivitä kirjasto.';
+      'Metatietojen asetuksien muutokset koskevat uutta sisältöä. Päivittääksesi olemassa olevaa sisältöä, päivitä se sen tietosivulta tai päivitä kirjasto.';
 
   @override
   String get adminLibFetcherSettings => 'Fetcher-asetukset';
@@ -8193,7 +8193,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminLiveTvXmltvPathHelp =>
-      'XMLTV-tiedoston polku tai URL-osoite. Palvelin lukee tiedoston ja tarkistaa, onko siihen tullut päivityksiä. Tiedoston luominen ja päivittäminen on käyttäjän vastuulla.';
+      'Polku tai URL osoite XMLTV tiedostoon. Palvelin lukee sen ja tarkistaa päivitykset. Olet vastuussa tiedoston luomisesta ja päivittämisestä.';
 
   @override
   String adminLiveTvSdCreateAccount(String url) {
@@ -8216,7 +8216,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminLiveTvGuideDaysHelp =>
-      'Mitä enemmän päiviä valitset, sitä pidemmälle eteenpäin voit suunnitella aikataulusi ja nähdä enemmän ohjelmaluetteloita, mutta lataaminen kestää kauemmin. Automaattinen valinta määrittää arvon kanavien lukumäärän perusteella.';
+      'Useammat päivät antavat sinun ajoittaa pidemmälle eteenpäin ja nähdä enemmän listauksia, mutta lataus kestää kauemmin. Automaattinen valitsee arvon kanavien määrästä.';
 
   @override
   String get adminLiveTvRecordingPath => 'Oletus tallennuspolku';
@@ -8370,7 +8370,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminTranscodingThreadCountHelp =>
-      'Transkoodauksen enimmäissäikeiden määrä. Pienempi säikeiden määrä vähentää prosessorin kuormitusta, mutta voi hidastaa toistoa niin, ettei se suju jouhevasti.';
+      'Suurin säikeiden määrä, jota transkoodaus voi käyttää. Vähemmän säikeitä vähentää prosessorin käyttöä, mutta saattaa olla liian hidas sujuvaan toistoon.';
 
   @override
   String get adminTranscodingThreadMax => 'Max';
@@ -8380,7 +8380,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminTranscodingFfmpegPathHelp =>
-      'FFmpeg, jota palvelin käyttää. Se määritetään palvelimella, ei täällä.';
+      'Palvelimen käyttämä FFmpeg. Se määritetään palvelimella, ei täällä.';
 
   @override
   String get adminTranscodingAudioSeek => 'Äänen hakustrategia';
@@ -8469,15 +8469,15 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminNetworkingBindAddressHelp =>
-      'Korvaa HTTP-palvelimen paikallisen IP-osoitteen. Jätä kenttä tyhjäksi, jos haluat, että palvelin sitoutuu kaikkiin osoitteisiin. Muutoksen voimaantulo edellyttää uudelleenkäynnistystä.';
+      'Ylikirjoittaa HTTP palvelimen paikallisen IP osoitteen. Jätä tyhjäksi sitoaaksesi kaikkiin osoitteisiin. Muutos vaatii uudelleenkäynnistyksen.';
 
   @override
   String get adminNetworkingLanNetworksHelp =>
-      'IP-osoitteet tai IP- ja verkkonaamio-merkinnät verkoista, joita käsitellään paikallisina kaistanleveyden ja etäkäytön rajoitusten osalta. Jätä kenttä tyhjäksi, jos haluat, että kaikkia RFC1918-osoitteita käsitellään paikallisina.';
+      'IP osoitteet tai IP/verkkopeite merkinnät verkoille, joita kohdellaan paikallisina kaistanleveyden ja etäkäytön rajoitusten osalta. Jätä tyhjäksi kohdellaksesi kaikkia RFC1918 osoitteita paikallisina.';
 
   @override
   String get adminNetworkingKnownProxiesHelp =>
-      'Tämän palvelimen edessä olevien välityspalvelimien IP-osoitteet tai isäntänimet. Tarvitaan X-Forwarded-For-otsikoiden lukemiseen. Muutoksen jälkeen palvelin on käynnistettävä uudelleen.';
+      'IP osoitteet tai välityspalvelimien isäntänimet tämän palvelimen edessä. Tarvitaan X-Forwarded-For otsikoiden lukemiseen. Muutos vaatii uudelleenkäynnistyksen.';
 
   @override
   String get adminNetworkingCustomCertPath => 'Mukautetun SSL-varmenteen polku';
@@ -8531,7 +8531,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminNetworkingPublishedUriHelp =>
-      'Korvaa palvelimen antaman URI-osoitteen käyttöliittymän tai asiakkaan IP-osoitteen perusteella.';
+      'Ylikirjoittaa URI:n, jonka palvelin antaa, käyttöliittymän tai asiakkaan IP osoitteen perusteella.';
 
   @override
   String get adminNetworkingInternalUri => 'Sisäinen URI';
@@ -8556,7 +8556,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminBackupsHelp =>
-      'Luo ja palauta palvelimesi tilannekuvia. Niihin voi sisältyä tietokanta, metatiedot, tekstitykset ja trickplay-kuvat.';
+      'Luo ja palauta palvelimesi varmuuskopioita. Ne voivat sisältää tietokannan, metatiedot, tekstitykset ja katselukuvatehosteet.';
 
   @override
   String get adminBackupDisclaimer =>
@@ -8568,7 +8568,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminBackupTasksWarning =>
-      'Keskeytä nämä tehtävät tai odota, että ne päättyvät, ennen kuin luot varmuuskopion.';
+      'Pysäytä nämä tehtävät tai odota niiden valmistumista ennen varmuuskopion luomista.';
 
   @override
   String get adminBackupArchiveNotFound =>
@@ -8595,7 +8595,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminPluginInstallDisclaimer =>
-      'Kolmannen osapuolen laajennuksen asentamiseen liittyy riskejä. Se voi sisältää epävakaata tai haitallista koodia, ja se voi muuttua milloin tahansa. Asenna vain sellaisten tekijöiden laajennuksia, joihin luotat, ja selvitä etukäteen, mitä ne voivat tehdä – esimerkiksi tehdä kyselyjä ulkoisiin palveluihin, hidastaa kirjastojen tarkistuksia tai lisätä taustatoimintoja.';
+      'Kolmannen osapuolen liitännäisen asentamiseen liittyy riskejä. Se saattaa sisältää epävakaa tai haitallista koodia, ja se voi muuttua milloin tahansa. Asenna liitännäisiä vain tekijöiltä, joihin luotat, ja tiedä mitä ne voivat tehdä, kuten kysellä ulkoisia palveluja, hidastaa kirjastojen tarkistuksia tai lisätä taustatyötä.';
 
   @override
   String get adminGroupOverview => 'Yleiskatsaus';
@@ -11052,7 +11052,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get adminPluginDetailExperimentalContent =>
-      'Plugin asetusten integrointi on vielä kokeellista. Jotkin kentät tai asettelut eivät ehkä vielä näy oikein.';
+      'Lisäasetusten integrointi on vielä kokeellinen. Jotkut kentät tai asettelut eivät ehkä renderöidy vielä oikein.';
 
   @override
   String get adminPluginDetailToggle404 =>
@@ -11937,7 +11937,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncPlayAccessDeniedMessage =>
-      'Sinulla ei ole pääsyä yhteen tai useampaan kohteeseen tässä SyncPlay ryhmässä. Pyydä ryhmän omistajaa vahvistamaan kirjaston käyttöoikeudet tai valitse toinen jono.';
+      'Sinulla ei ole käyttöoikeutta yhteen tai useampaan kohteeseen tässä SyncPlay ryhmässä. Pyydä ryhmän omistajaa tarkistamaan kirjaston käyttöoikeudet tai valitsemaan toinen jono.';
 
   @override
   String syncPlaySyncingPlaybackToGroup(String groupName) {
@@ -12603,11 +12603,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsAllowSelfSignedCertsSubtitle =>
-      'Luota palvelimiin, jotka käyttävät itse allekirjoitettuja tai yksityisen CA:n TLS varmenteita. Ota käyttöön vain hallitsemillesi palvelimille. Tämä poistaa varmenteiden tarkistuksen kaikista yhteyksistä.';
+      'Luota palvelimiin, jotka käyttävät itseallekirjoitettuja tai yksityisen varmentajan TLS-varmenteita. Ota käyttöön vain hallitsemillesi palvelimille. Tämä poistaa varmenteiden varmentamisen käytöstä kaikissa yhteyksissä.';
 
   @override
   String get untrustedServerCertificate =>
-      'Tämän palvelimen varmennetta ei pidetä luotettavana. Jos kyseessä on oma palvelimesi ja se käyttää itse allekirjoitettua tai yksityistä varmennetta, voit sallia sen tässä.';
+      'Tämän palvelimen varmenne ei ole luotettu. Jos se on oma palvelimesi ja käyttää itse allekirjoitettua tai yksityistä varmennetta, voit sallia sen täällä.';
 
   @override
   String get clientCertTitle => 'Asiakas varmenne';
@@ -12646,7 +12646,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get clientCertNoSecureStorage =>
-      'Tässä laitteessa ei ole suojattua tallennustilaa, joten varmennetta ei voi tallentaa. Asenna Linuxissa libsecret ja yritä uudelleen.';
+      'Tällä laitteella ei ole suojattua tallennustilaa, joten varmennetta ei voi tallentaa. Asenna Linuxissa libsecret ja yritä uudelleen.';
 
   @override
   String get clientCertDecodeFailed =>
@@ -12787,7 +12787,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get emulatorCoresDescription =>
-      'Valitse, mitkä järjestelmät haluat asentaa. Libretro projekti tarjoaa ytimet, joiden avulla pelejä voidaan ajaa natiivisti selaimen näkymän sijaan.';
+      'Valitse asennettavat järjestelmät. Ytimet tarjoaa libretro projekti ja niiden avulla pelit toimivat natiivisti selaimessa katselun sijaan.';
 
   @override
   String get emulatorCoreDownloading => 'Lataaminen';
@@ -12820,7 +12820,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get downloadedGamesDescription =>
-      'Pelit kopioidaan tähän laitteeseen ennen pelaamista. Poista pelit, jotka olet pelannut loppuun, jotta saat lisää tilaa. Tallennukset säilytetään palvelimella, eikä niitä poisteta.';
+      'Pelit kopioidaan tälle laitteelle ennen niiden pelaamista. Poista läpipelaamasi pelit vapauttaaksesi tilaa. Tallennukset säilytetään palvelimella eikä niitä poisteta.';
 
   @override
   String get downloadedGamesEmpty =>
@@ -12836,12 +12836,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String removeDownloadedGameConfirm(String title) {
-    return 'Haluatko poistaa $title tästä laitteesta? Se ladataan uudelleen, kun seuraavan kerran toistat sen.';
+    return 'Poistetaanko $title tästä laitteesta? Se ladataan uudelleen seuraavan kerran, kun toistat sen.';
   }
 
   @override
   String get removeAllDownloadedGamesConfirm =>
-      'Haluatko poistaa kaikki ladatut pelit tästä laitteesta? Ne ladataan uudelleen, kun pelaat niitä seuraavan kerran.';
+      'Poistetaanko kaikki ladatut pelit tältä laitteelta? Ne ladataan uudelleen seuraavan kerran, kun pelaat niitä.';
 
   @override
   String get settingsHigh => 'Korkea';
@@ -12969,7 +12969,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsMaxBitrateDescription =>
-      'Rajoita suoratoiston bittinopeus. Tämän kynnyksen ylittävä sisältö muunnetaan sopivaksi.';
+      'Rajoita suoratoiston bittivirtaa. Sisältö, joka ylittää tämän kynnyksen, transkoodataan sopivaksi.';
 
   @override
   String get settingsMaxResolutionDescription =>
@@ -12977,7 +12977,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsPlayerZoomDescription =>
-      'Miten video skaalataan ruudulle. ”Zoom to Fill” toiminto suurentaa kuvaa, kunnes se täyttää ruudun, ja leikkaa reunat pois. Se ei tunnista mustia palkkeja.';
+      'Miten video skaalautuu ruudulle. Zoomaa täyttöön suurentaa kuvaa, kunnes se täyttää ruudun ja leikkaa reunat pois. Se ei tunnista mustia palkkeja.';
 
   @override
   String get settingsPlaybackEngineAndroidTv => 'Toistomoottori (Android TV)';
@@ -12997,7 +12997,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsRedetectDisplayDescription =>
-      'Kysy televisiolta uudelleen, mitä HDR-formaatteja se tukee. Käytä tätä, jos Dolby Vision- tai HDR10-sisältöjä transkoodataan sen jälkeen, kun televisio tai vastaanotin on kytketty päälle myöhään.';
+      'Kysy televisiolta uudelleen, mitä HDR muotoja se tukee. Käytä tätä, jos Dolby Vision tai HDR10 nimikkeitä transkoodataan sen jälkeen, kun televisio tai vahvistin kytkettiin päälle myöhässä.';
 
   @override
   String get settingsDisplayIsSdr => 'Televisiossani ei ole HDR-tukea';
@@ -13246,7 +13246,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get allowExternalAudioEffectsSubtitle =>
-      'Salli taajuuskorjain ja tehostesovellusten (esim. Wavelet) liittää Media3 toistoistuntoihin.';
+      'Salli taajuuskorjaimen ja tehostesovelluksien (esim. Wavelet) liittäminen Media3 toistosessioihin.';
 
   @override
   String get disableTunnelingTitle => 'Poista tunnelointi käytöstä';
@@ -13260,7 +13260,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get enableTunnelingSubtitle =>
-      'Lisäasetus. Reitittää äänen ja videon kytketyn laitteistopolun kautta. Oletuksena pois päältä, koska se aiheuttaa ääni ja kuvakatkoja joillakin laitteilla.';
+      'Edistynyt. Reitittää äänen ja videon kytketyn laitteistopolun kautta. Pois päältä oletuksena, koska se aiheuttaa ääni- ja videokatkoksia joillakin laitteilla.';
 
   @override
   String get mapDolbyVisionP7Title =>
@@ -13276,7 +13276,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get stripDolbyVisionHdr10PlusSubtitle =>
-      'Poista Dolby Vision -kerros videoista, joissa on myös HDR10+. Ota tämä käyttöön, jos kyseiset videot toistuvat äänellä, mutta näytöllä näkyy vain musta kuva.';
+      'Poista Dolby Vision -taso videoista, joissa on myös HDR10+. Ota tämä käyttöön, jos kyseiset videot toistuvat äänellä mutta mustalla ruudulla.';
 
   @override
   String get subtitlesUseEmbeddedStyles => 'Käytä upotettuja tekstitystyyppejä';
@@ -13379,7 +13379,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get savedThemesListDescription =>
-      'Palvelimeltasi peräisin olevat teemat sekä Teemakaupasta tallentamasi teemat. Täältä voi poistaa vain Teemakaupasta ladattuja teemoja.';
+      'Palvelimeltasi peräisin olevat teemat ja ne, jotka tallensit Teemakaupasta. Vain Teemakaupan teemia voidaan poistaa täällä.';
 
   @override
   String savedThemesCurrentThemeId(String themeId) {
@@ -13469,7 +13469,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rowsTypeDescription =>
-      'Klassisessa näkymässä säilytetään kuvatyyppi ja tietopaneeli rivikohtaisesti. Modernissa näkymässä rivit sijoitetaan pystysuunnassa taustakuvaan nähden. Karusellinäkymässä jokaisen rivin alle lisätään tietopaneeli.';
+      'Klassinen säyttää rivikohtaisen kuvatyypin ja tietojen peittokuvan. Moderni käyttää pystytaustakuvapohjaisia rivejä. Karuselli lisää yksityiskohtapaneelin kunkin rivin alle.';
 
   @override
   String get modernCardsOnMyMediaRow =>
@@ -13550,7 +13550,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get homeRowMyMediaNote =>
-      'Laitteissani kirjastoruudut näkyvät ilman yksityiskohtia. Siksi et voi valita tässä karusellia, kuvatyyppiä tai yksityiskohtia.';
+      'Oma Media pitää kirjastolaatikkonsa eikä näytä koskaan tietoja, joten Karusellia, Kuvatyyppiä ja Tietoja ei tarjota täällä.';
 
   @override
   String get homeRowMergedNextUpNote =>
@@ -13666,7 +13666,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sinceYouWatchedSourceDescription =>
-      'Valitse suosituslähde (Moonfinin suositukset mukautettu paikallinen algoritmi, palvelimen suositukset mediakoneeltasi tai TMDb:n samankaltaisuusmittarit. Huomautus: Verkkosuositukset edellyttävät Seerr-integraatiota).';
+      'Valitse suosituslähde (Moonfin Recommends mukautettu paikallinen algoritmi, Palvelin Suosittelee medialaitteeltasi tai TMDb:n samankaltaisuusmittarit. Huomaa: Verkkosuositukset vaativat Seerr integraation).';
 
   @override
   String get sinceYouWatchedSourceLocal => 'Moonfin suosittelee';
@@ -13932,7 +13932,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get preferSoftwareDecodersSubtitle =>
-      'Käytä FFmpeg (audio) ja libgav1 (AV1) ennen laitteistodekoodeja. Poista käytöstä, jos HDMI äänen läpivienti katkeaa.';
+      'Käytä FFmpeg (ääni) ja libgav1 (AV1) ennen laitteistodekoodereita. Poista käytöstä, jos HDMI ääniläpivienti lakkaa toimimasta.';
 
   @override
   String get hevcSoftwareDirectPlay =>
@@ -13940,7 +13940,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hevcSoftwareDirectPlaySubtitle =>
-      'Toista HEVC-tiedostoja jopa 1080p-tarkkuudella suoraan alkuperäisestä tiedostosta sen sijaan, että pyytäisit palvelinta koodaamaan sen uudelleen. Tämä Apple TV purkaa tiedoston ohjelmistollisesti, joten raskaat 10-bittiset tai korkean bittinopeuden tiedostot saattavat pätkiä.';
+      'Toista HEVC jopa 1080p alkuperäisestä tiedostosta sen sijaan, että pyydät palvelinta muuntamaan sen. Tämä Apple TV purkaa sen ohjelmistolla, joten raskaat 10-bittiset tai suurella bitnopeudella varustetut tiedostot saattavat pätkiä.';
 
   @override
   String get av1SoftwareUhdDirectPlay =>
@@ -13948,14 +13948,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get av1SoftwareUhdDirectPlaySubtitle =>
-      'Toista AV1-tiedostoja yli 1080p-tarkkuudella, mukaan lukien HDR10, suoraan alkuperäisestä tiedostosta sen sijaan, että pyydät palvelinta koodaamaan sen uudelleen. Tämä laite purkaa AV1-tiedostoja ohjelmistolla, joten raskaat 4K-tiedostot tai tiedostot, joiden bittinopeus on suuri, saattavat pätkiä.';
+      'Toista AV1 yli 1080p, mukaan lukien HDR10, alkuperäisestä tiedostosta sen sijaan, että pyydät palvelinta transkoodaamaan sen. Tämä laite purkaa AV1 koodauksen ohjelmistolla, joten raskaat 4K- tai korkean bittinopeuden tiedostot saattavat nykiä.';
 
   @override
   String get cadenceSlowdown => 'Tasainen 24 fps 60 Hz:n televisiossa';
 
   @override
   String get cadenceSlowdownSubtitle =>
-      'Kun ”Match Frame Rate” -asetus on pois päältä, 24 fps:n videota toistetaan 0,1 % hitaammin, jotta se sopii televisioon ilman kuvanpudotuksia. Tätä asetusta ei käytetä, kun ääni välitetään suoraan vahvistimeen.';
+      'Kun Match Frame Rate on pois päältä, toista 24 fps videota 0,1% hitaammin, jotta se sopii televisioon ilman pudotettuja ruutuja. Ei käytetä, kun ääni siirretään vahvistimeen.';
 
   @override
   String get upscaleLowResolutionVideo =>
@@ -13963,14 +13963,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get upscaleLowResolutionVideoSubtitle =>
-      'Skaalaa SD- ja 720p-videot näytön kokoon sopiviksi. Vaatii iOS-, tvOS- tai macOS 26 -käyttöjärjestelmän ja kuluttaa enemmän virtaa. HDR- ja Dolby Vision -sisältö toistuu normaalisti.';
+      'Terävöittää SD ja 720p videot sopivaksi näytöllesi. Vaatii iOS, tvOS tai macOS 26 käyttöjärjestelmän ja kuluttaa enemmän virtaa. HDR ja Dolby Vision toistetaan tavalliseen tapaan.';
 
   @override
   String get upscaleFullHdVideo => 'Paranna 1080p-videon laatua';
 
   @override
   String get upscaleFullHdVideoSubtitle =>
-      'Terävöittää 1080p-videota yli 1080p-tarkkuudella varustetuilla näytöillä, kuten 4K-televisiossa. Vaatii iOS-, tvOS- tai macOS 26 -käyttöjärjestelmän ja kuluttaa enemmän virtaa. Apple TV:ssä Dolby Atmos -ääni Dolby Digital Plus -muodossa toistetaan tavallisena surround-ääninä.';
+      'Terävöittää 1080p videota yli 1080p näytöillä, kuten 4K televisiossa. Vaatii iOS, tvOS tai macOS 26 käyttöjärjestelmän ja kuluttaa enemmän virtaa. Apple TV:ssä Dolby Atmos Dolby Digital Plus muodossa toistetaan tavallisena tilaäänenä.';
 
   @override
   String get upscaleAnimationLineArt =>
@@ -13978,35 +13978,35 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get upscaleAnimationLineArtSubtitle =>
-      'Käyttää piirrosanimaatioille suunniteltua skaalaajaa animaatiosarjoissa ja kaikissa anime-genren teoksissa, jopa 1080p-tarkkuudella. Vaatii iOS-, tvOS- tai macOS 26 -käyttöjärjestelmän ja kuluttaa enemmän virtaa.';
+      'Käyttää piirrossaannoille piirretyissä sarjoissa ja kaikessa Anime genressä tehtyä skaalainta, jopa 1080p asti. Vaatii iOS, tvOS tai macOS 26 ja kuluttaa enemmän virtaa.';
 
   @override
   String get hdrToneMapping => 'HDR-sävyjen kartoitus';
 
   @override
   String get hdrToneMappingDescription =>
-      'Aseta tämä asetukseksi näytön suurimmalle kirkkaudelle, jolloin kirkkaammin masteroidut HDR10-sisällöt sävymääritetään Moonfin-sovelluksessa tämän kirkkauden mukaan sen sijaan, että näytön omat asetukset hoitaisivat sen. Vaatii tvOS:n tai macOS 26:n. Dolby Vision ja HDR10+ toistuvat tavalliseen tapaan. Apple TV:ssä Dolby Digital Plus -formaatissa oleva Dolby Atmos toistuu tavallisena surround-ääninä.';
+      'Aseta tämä näyttösi maksimikirkkaudelle, ja tätä kirkkaammin masteroidut HDR10 nimikkeet sävykartoitetaan siihen Moonfinissa näytön sijaan. Vaatii tvOS tai macOS 26 käyttöjärjestelmän. Dolby Vision ja HDR10+ toistuvat tavalliseen tapaan. Apple TV:ssä Dolby Atmos Dolby Digital Plus muodossa toistuu tavallisena tilaäänisenä.';
 
   @override
   String get binauralHeadphones => 'Binauraalinen ääni kuulokkeille';
 
   @override
   String get binauralHeadphonesSubtitle =>
-      'Toistaa 5.1- ja 7.1-äänen 3D-stereona, jolloin surround-ääni kuuluu ympäriltäsi. Toiminto on käytössä vain, kun kuulokkeet on kytketty.';
+      'Toistaa 5.1- ja 7.1 äänen 3D stereona, joten tilaääni kuuluu ympäriltäsi. Käytössä vain silloin, kun kuulokkeet on kytketty.';
 
   @override
   String get atmosSpeakerLayout => 'Atmos kaiuttimien sijoittelu';
 
   @override
   String get atmosSpeakerLayoutDescription =>
-      'Säilyttää Dolby Atmos tuen videoissa, jotka Apple TV purkaa itse, kuten AV1-formaatissa. Valitse vastaanottimesi tai soundbarisi kaiutinjärjestys tai jätä asetus pois päältä, jos laitteessa ei ole Atmos-tukea.';
+      'Pitää Dolby Atmosin päällä videoissa, jotka Apple TV purkaa itse, kuten AV1. Valitse vahvistimesi tai soundbarisi kaiutinasettelu, tai jätä pois päältä, jos siinä ei ole Atmosia.';
 
   @override
   String get loudnessTarget => 'Äänenvoimakkuustavoite';
 
   @override
   String get loudnessTargetDescription =>
-      'Tasoittaa äänenvoimakkuuden hiljaisesti vaihtelevissa elokuvissa ja ohjelmissa tasaiseksi. Se ei koskaan vaimenna ääntä. Kun toiminto on päällä, Atmos toistaa äänen tavallisena surround-ääninä ja läpivienti on pois päältä.';
+      'Nostaa hiljaisesti sekaisin elokuvat ja sarjat tasaiselle voimakkuudelle. Se ei koskaan hiljennä mitään. Kun se on päällä, Atmos toistetaan tavallisena tilaäänena ja siirto tilassa on pois päältä.';
 
   @override
   String get loudnessTargetStandard => 'Standard (-24 LUFS)';
@@ -14019,7 +14019,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bufferAheadDescription =>
-      'Kuinka pitkälle video ladataan etukäteen toiston aikana. Suurempi arvo auttaa heikossa verkkoyhteydessä, mutta vie enemmän tallennustilaa. Tämä ei vaikuta suoratoistettaviin TV-lähetyksiin eikä transkoodattuihin videoihin.';
+      'Kuinka pitkälle video latautuu sen toiston aikana. Enemmän auttaa heikossa yhteydessä mutta käyttää enemmän tallennustilaa. Suora TV ja transkoodatut videota eivät vaikuta.';
 
   @override
   String get bufferAheadWholeVideo => 'Koko video';
@@ -14029,11 +14029,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get cadenceTipMessage =>
-      'Tätä videota ei voi toistaa sujuvasti televisiosi nykyisellä virkistystaajuudella. Avaa Apple TV:ssä Asetukset > Video ja ääni > Sovita sisältö ja ota käyttöön Sovita kuvataajuus.';
+      'Tämä video ei toivu sujuvasti television nykyisellä virkistystaajuudella. Avaa Apple TV:ssä Asetukset > Video ja ääni > Sovita sisältö ja ota käyttöön Sovita kuvataajuus.';
 
   @override
   String get cadenceTipSlowdownHint =>
-      'Tai ota Moonfin-ohjelmassa käyttöön ”Smooth 24 fps on a 60 Hz TV” -asetus kohdassa Playback > Quality & Decoding.';
+      'Tai ota käyttöön Tasainen 24 fps 60 Hz televisiossa Moonfin sovelluksessa kohdassa Toisto > Laatu & Purku.';
 
   @override
   String get useExternalPlayer => 'Käytä aina ulkoista soitinta';
@@ -14078,14 +14078,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rewindSubtitlesDescription =>
-      'Kun tekstitys on pois päältä, 30 sekuntia tai vähemmän taaksepäin kelattaessa tekstitys näkyy, kunnes toisto saavuttaa kyseisen kohdan.';
+      'Kun tekstitykset ovat pois päältä, 30 sekuntia tai vähemmän taaksepäin siirtyminen näyttää ne, kunnes toisto saavuttaa sen kohdan.';
 
   @override
   String get quickSubtitleToggle => 'Tekstityksen nopea kytkeminen päälle/pois';
 
   @override
   String get quickSubtitleToggleDescriptionTv =>
-      'Paina Up-näppäintä, kun ohjauspainikkeet ovat piilossa, tai paina lyhyesti CC-kaukosäätimen painiketta kytkeäksesi tekstityksen päälle tai pois päältä. Paina CC-painiketta pitkään valitaksesi ääniraidan.';
+      'Paina Ylös ohjainten ollessa piilossa tai paina lyhyesti CC-kaukosäätimen painiketta ottaaksesi tekstitykset käyttöön ja pois päältä. Paina pitkään CC valitaksesi raidan.';
 
   @override
   String get quickSubtitleToggleDescriptionMobile =>
@@ -14093,7 +14093,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get quickSubtitleToggleDescriptionDesktop =>
-      'Paina C-näppäintä tai napsauta tekstityspainiketta, jotta voit kytkeä tekstityksen päälle tai pois päältä. Paina painiketta pitkään, jotta voit valita ääniraidan.';
+      'Paina C tai napsauta tekstityspainiketta ottaaksesi tekstitykset käyttöön tai pois päältä. Paina painiketta pitkään valitaksesi raidan.';
 
   @override
   String get quickSubtitleToggleToast =>
@@ -14134,11 +14134,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentFailureBody =>
-      'Moonfin havaitsi HTTPS sivun, joka yritti kutsua HTTP palvelimen URL osoitetta. Selaimet estävät tämän pyynnön ennen kuin se saavuttaa palvelimesi.';
+      'Moonfin havaitsi HTTPS sivun, joka yrittää kutsua HTTP palvelimen URL osoitetta. Selaimet estävät tämän pyynnön ennen kuin se saavuttaa palvelintasi.';
 
   @override
   String get webDiagnosticsCorsFailureBody =>
-      'Moonfin havaitsi selaintason pyyntövirheen, joka johtuu yleensä puuttuvista CORS tai esitarkastusotsikoista mediapalvelimelta.';
+      'Moonfin havaisi selaintason pyyntövirheen, jonka syynä on yleensä puuttuvat CORS- tai preflight-otsikot mediapalvelimella.';
 
   @override
   String webDiagnosticsTargetUrl(String url) {
@@ -14184,11 +14184,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get webDiagnosticsMixedContentDetected =>
-      'Tämä sivu ladataan HTTPS:n kautta, mutta yksi tai useampi määritetty URL osoite on HTTP. Selaimet estävät HTTPS sivuja kutsumasta HTTP API:ita.';
+      'Tämä sivu ladataan HTTPS:n kautta, mutta yksi tai useampi määritetty URL on HTTP. Selaimet estävät HTTPS sivuja kutsumasta HTTP rajapintoja.';
 
   @override
   String get webDiagnosticsMixedContentFix =>
-      'Korjaus: palvele mediapalvelinta tai välityspalvelinta HTTPS:n kautta tai lataa Moonfin HTTP:n kautta vain luotetuissa paikallisverkoissa.';
+      'Korjaus: välitä mediapalvelimesi tai välityspalvelinpäätepisteesi HTTPS:n kautta tai lataa Moonfin HTTP:n yli vain luotetuissa paikallisverkoissa.';
 
   @override
   String get webDiagnosticsNoMixedContentDetected =>
@@ -14222,7 +14222,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get webDiagnosticsNonWebNote =>
-      'Tämä vianmääritysohje on tarkoitettu verkkosovelluksille. Jos näet tämän viestin jollain muulla alustalla, nämä tarkistukset eivät välttämättä koske sitä.';
+      'Tämä diagnostiikkareitti on tarkoitettu verkkorakennuksille. Jos näet tämän jollakin toisella alustalla, nämä tarkistukset eivät ehkä päde.';
 
   @override
   String get backToServerSelect => 'Takaisin palvelinvalintaan';
@@ -14429,8 +14429,8 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ihmiset eivät ole vielä aloittaneet sitä.',
-      one: '1 kukaan ei ole vielä aloittanut sitä.',
+      other: '$count henkilöä ei ole aloittanut sitä vielä.',
+      one: '1 henkilö ei ole aloittanut sitä vielä.',
     );
     return '$_temp0';
   }
@@ -14471,7 +14471,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get watchPartyServiceNote =>
-      'Voit liittyä molempiin huoneisiin. Tämä valitsee vain sen, jonka avaat.';
+      'Voit liittyä molempien tyyppisiin huoneisiin. Tämä valitsee vain sen, minkä aloitat.';
 
   @override
   String get watchPartyDuringParty => 'Watch Partyjen aikana';
@@ -14503,7 +14503,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get watchPartyRoomsHint =>
-      'Liittyäksesi sinun on oltava pääsy kyseiseen kohteeseen. Huone sulkeutuu, kun viimeinen henkilö poistuu sieltä.';
+      'Sinulla on oltava pääsy kohteeseen liittyäksesi. Huone sulkeutuu, kun sen viimeinen henkilö poistuu.';
 
   @override
   String get watchPartyRoomsEmpty =>
@@ -14541,7 +14541,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get watchPartyNeedsMoonbaseHint =>
-      'Pyydä palvelimen ylläpitäjää asentamaan Moonbase laajennus. Jellyfinissä SyncPlay toimii edelleen ilman sitä.';
+      'Pyydä palvelinta pyörittävää asentamaan Moonbase lisäosa. Jellyfinissä SyncPlay toimii edelleen ilman sitä.';
 
   @override
   String get watchPartyWrongPin =>
@@ -14576,7 +14576,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get watchPartyScanInvite =>
-      'Skannaa koodi puhelimellasi saadaksesi kutsulinkin ja lähetä se sitten sieltä. Tai jaa vain koodi.';
+      'Skannaa puhelimellasi saadaksesi kutsulinkin, ja lähetä se sitten sieltä. Tai jaa vain koodi.';
 
   @override
   String get watchPartyStartsTogether =>
@@ -14772,8 +14772,8 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$title · $count in the lobby',
-      one: '$title · $count in the lobby',
+      other: '$title · $count aulassa',
+      one: '$title · $count aulassa',
     );
     return '$_temp0';
   }
@@ -15380,7 +15380,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String friendsBlockBody(String name) {
-    return 'Estätkö $name:n? Kumpikaan teistä ei voi lähettää viestejä suoraan toiselle. Yhteiset ryhmäkeskustelunne pysyvät auki.';
+    return 'Estäkö $name? Kumpikaan teistä ei voi lähettää toisilleen viestejä suoraan. Yhteiset ryhmäkeskustelut pysyvät avoimina.';
   }
 
   @override
@@ -16101,7 +16101,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get libraryWriteAccessFixSteps =>
-      '1. Myönnä Jellyfin palvelun käyttäjälle (esim. jellyfin tai Dockerin PUID/PGID) kirjoitusoikeudet palvelimella oleviin mediakirjastokansioihisi.\n\n2. Tai siirry Jellyfinin hallintapaneeliin > Kirjastot, muokkaa tätä kirjastoa ja poista käytöstä \'Tallenna kuvitus mediakansioihin\', jolloin kuvitus tallennetaan Jellyfinin sisäiseen tietokantaan.';
+      '1. Myönnä kirjoitusoikeudet Jellyfin palvelun käyttäjälle (esim. jellyfin tai Docker PUID/PGID) palvelimellasi oleville mediakirjastokansioille.\n\n2. Tai siirry Jellyfin Hallintapaneeli -> Kirjastot, muokkaa tätä kirjastoa ja poista käytöstä \'Tallenna kuvitukset mediakansioihin\' tallentaaksesi kuvitukset Jellyfin sisäiseen tietokantaan.';
 
   @override
   String get dismiss => 'Sulje';
@@ -16111,12 +16111,12 @@ class AppLocalizationsFi extends AppLocalizations {
     String libraryName,
     String failedPath,
   ) {
-    return 'Kirjastosi \"$libraryName\" on määritetty tallentamaan kuvitus suoraan mediakansioihin (\'Tallenna kuvitus mediakansioihin\' on käytössä). Jellyfin on kuitenkin testannut kirjoitusoikeudet, eikä sillä ole oikeutta kirjoittaa tiedostoja tähän hakemistoon:\n\n$failedPath';
+    return '\"$libraryName\" Kirjastosi on määritetty tallentamaan kuvitus suoraan mediakansioihin (\"Tallenna kuvitus mediakansioihin\" on käytössä). Jellyfin on kuitenkin testannut kirjoitusoikeutta eikä sillä ole lupaa kirjoittaa tiedostoja tähän hakemistoon:\n\n$failedPath';
   }
 
   @override
   String get libraryWriteAccessReactiveBody =>
-      'Jellyfin ei ilmeisesti onnistunut päivittämään kuvitusta. Kirjastosi on määritetty tallentamaan kuvitus suoraan mediakansioihin (\'Tallenna kuvitus mediakansioihin\' on käytössä). Tämä virhe johtuu yleensä siitä, ettei Jellyfin palvelinprosessilla ole oikeutta kirjoittaa tiedostoja mediahakemistoihisi.';
+      'Näyttää siltä, että Jellyfin ei onnistunut päivittämään kuvitusta. Kirjastosi on määritetty tallentamaan kuvitus suoraan mediakansioihin (\'Save artwork into media folders\' on käytössä). Tämä virhe ilmenee tyypillisesti silloin, kun Jellyfin palvelinprosessilla ei ole käyttöoikeuksia kirjoittaa tiedostoja mediakansioihisi.';
 
   @override
   String get replay => 'Toista uudelleen';
@@ -16378,7 +16378,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get impellerRenderingSubtitle =>
-      'Impeller on Flutterin moderni GPU renderöijä, joka tuo sulavammat animaatiot ja vähemmän nykimistä. Joissakin TV bokseissa ja vanhemmissa GPU:issa se voi aiheuttaa häiriöitä tai mustan kuvan; valitse silloin Ei käytössä. Automaattinen valitsee laitteellesi parhaan oletuksen. Ota muutos käyttöön käynnistämällä Moonfin uudelleen.';
+      'Impeller on Flutterin moderni GPU renderöijä tasaisempiin animaatioihin ja vähäisempään nykimiseen. Joissakin TV boxeissa ja vanhemmissa GPU:issa se voi aiheuttaa virheitä tai mustaa videota; kytke se pois päältä, jos havaitset sellaisia. Automaattinen valitsee laitteellesi parhaan oletuksen. Käynnistä Moonfin uudelleen ottaaksesi käyttöön.';
 
   @override
   String get impellerAuto => 'Automaattinen';
@@ -16986,7 +16986,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setupDetailQuickLookHint =>
-      'Auki avautuva valikko, jossa näkyy se näyttö, jolla olit, sekä toistopainike ja perustoiminnot, ja koko sivu avautuu yhdellä painalluksella.';
+      'Laatikko aiemmin katsomasi näytön päällä, jossa on toisto ja perusasiat, ja koko sivu yhden painalluksen päässä.';
 
   @override
   String get setupStyleFrost => 'Pakkanen';
@@ -17000,7 +17000,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setupDetailMarqueeHint =>
-      'Otsikon yläpuolella olevat valaistut välilehdet, elokuvalippu toiston käynnistämiseksi sekä oma välilehti sivun jokaiselle osalle.';
+      'Lit välilehdet otsikon yllä, lippu pelaamiseen, ja sivun jokainen osa oman välilehden taakse.';
 
   @override
   String get marqueeNowShowing => 'Nyt esityksessä';
@@ -17122,7 +17122,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setupNavbarStyleSplitHint =>
-      'Hakutoiminnolle tulee oma painike, ja hakupalkki kutistuu, kun vierität sivua.';
+      'Haku saa oman painikkeen, ja palkki kutistuu kun vierität.';
 
   @override
   String get setupNavbarStyleStripHint =>
@@ -17178,7 +17178,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setupMoonbaseInstalled =>
-      'Moonbase on asennettu. Se käynnistyy palvelimen uudelleenkäynnistyksen yhteydessä, jolloin kaikki parhaillaan käynnissä olevat toistot keskeytyvät.';
+      'Moonbase on asennettu. Se käynnistyy uudelleen palvelimen käynnistyessä uudelleen, mikä pysäyttää kaiken parhaillaan toistuvan.';
 
   @override
   String get setupMoonbaseRestarting =>
@@ -17243,7 +17243,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get setupMediaBarGalleryHint =>
-      'Esillä oleva teos avautui, ja seuraavat teokset asettuivat sen viereen.';
+      'Esittelynimike avautui, ja seuraavat muutamat olivat rivissä sen vieressä.';
 
   @override
   String get setupMediaBarBannerHint =>
@@ -17274,7 +17274,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get serverMessagesShowButtonSubtitle =>
-      'Lisää valikkoon painikkeen, joka koskee palvelimen järjestelmänvalvojan lähettämiä viestejä';
+      'Lisää valikkoon painapikkeen palvelimen ylläpitäjän lähettämille viesteille';
 
   @override
   String get showBookDiscoverTab => 'Näytä Kirjasto Kirjastohakutoiminto';
@@ -17302,9 +17302,9 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Lataa uudet jaksot, enintään $count kerralla katsomatta',
-      one: 'Lataa uusia jaksoja, enintään yksi katsomaton kerrallaan',
-      zero: 'Lataa jokainen uusi jakso',
+      other: 'Lataa uudet jaksot, enintään $count katsomatonta kerrallaan',
+      one: 'Lataa uudet jaksot, enintään 1 katsomaton kerrallaan',
+      zero: 'Lataa jokaisen uuden jakson',
     );
     return '$_temp0';
   }
@@ -17320,7 +17320,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get autoDownloadTranscodedRunningNote =>
-      'Transkoodattujen latauksia ei voi jatkaa keskeytyksen jälkeen, vaan ne alkavat alusta. Alkuperäisellä laadulla olevien lataamista voi jatkaa.';
+      'Transkodatut lataukset eivät voi jatkua keskeytyksen jälkeen vaan aloittavat alusta. Alkuperäinen laatu voi jatkua.';
 
   @override
   String get autoDownloadForegroundOnly =>
@@ -17347,7 +17347,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get smartDownloadsEnableDescription =>
-      'Kun olet katsonut jakson loppuun millä tahansa laitteella, Moonfin lataa seuraavat jaksot. Ladatut jaksot poistetaan, kun ne on katsottu.';
+      'Kun päätät jakson millä tahansa laitteella, Moonfin lataa seuraavat. Sen lataamat jaksot poistetaan katselun jälkeen.';
 
   @override
   String get smartDownloadsKeepReady => 'Lataa tallennettavat jaksot';
@@ -17357,8 +17357,8 @@ class AppLocalizationsFi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Keeps the next $count episodes downloaded',
-      one: 'Keeps the next episode downloaded',
+      other: 'Pitää seuraavat $count jaksoa ladattuina',
+      one: 'Pitää seuraavan jakson ladattuna',
     );
     return '$_temp0';
   }
@@ -17395,7 +17395,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get removeWatchedDownloadsSubtitle =>
-      'Milloin itse ladatut jaksot ja elokuvat poistetaan. Vain ne, jotka katsot tämän toiminnon käyttöönoton jälkeen, poistetaan';
+      'Milloin poistaa itse lataamasi jaksot ja elokuvat. Vain ne, jotka katsot tämän ottamisen käyttöön jälkeen, poistetaan';
 
   @override
   String get removeWatchedAsk => 'Kysy minulta';
@@ -17405,7 +17405,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String deleteFinishedDownloadMessage(String title) {
-    return 'Olet suorittanut pelin $title. Poista sen lataustiedosto vapauttaaksesi tilaa, tai säilytä se ja lopeta kyselyt.';
+    return 'Olet saanut teoksen $title valmiiksi. Poista sen lataus vapauttaaksesi tilaa tai säilytä se ja lopeta kysyminen.';
   }
 
   @override
@@ -17654,7 +17654,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get topShelfDescription =>
-      'Se, mitä Apple TV:n aloitusnäytössä näkyy Moonfin-kuvakkeen yläpuolella, kun se on valittuna. Tämä asetus säilyy tällä laitteella.';
+      'Mitä Apple TV:n kotinäyttö näyttää Moonfin kuvakkeen yläpuolella, kun se on valittuna. Tämä asetus pysyy tällä laitteella.';
 
   @override
   String get topShelfLatestMedia => 'Uusimmat mediat';
@@ -17668,7 +17668,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get keepVideoClearOfDynamicIslandDescription =>
-      'Vaakakuvausasennossa kamerakotelo peittää näytön yhden reunan. Tämä rajoittaa kuvan ulottuvuutta, mikä vaikuttaa ainoastaan videoihin, jotka ovat riittävän leveitä ulottuakseen sinne asti.';
+      'Vaakitilassa kamerakotelo peittää ruudun toisen reunan. Tämä pitää kuvan loitolla siitä, mikä muuttaa asiaa vain videoissa, jotka ovat tarpeeksi leveitä yltääkseen niin pitkälle.';
 
   @override
   String get bottomNavbarStyle => 'Alaosan palkin tyyli';
@@ -17703,7 +17703,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bottomNavbarTabsLimit =>
-      'Voit kiinnittää enintään 3 välilehteä. Poista yksi, jotta voit kiinnittää toisen.';
+      'Voit kiinnittää enintään 3 välilehteä. Poista yksi kiinnittääksesi toisen.';
 
   @override
   String get bottomNavbarTabTurnedOff =>
@@ -17715,7 +17715,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get bottomNavbarButtonsNote =>
-      'Nämä määrittävät, mitä alareunan navigointipalkissa näkyy ja mitkä välilehdet voit kiinnittää alareunan palkkiin. Palkissa jo olevat välilehdet eivät näy tässä luettelossa.';
+      'Nämä päättävät mitä alaosion navigointikeskuksessa näkyy ja mitkä välilehdet voit kiinnittää alariville. Välilehdet jotka ovat jo rivillä eivät näy tässä.';
 
   @override
   String get navYou => 'You';
@@ -17947,7 +17947,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get siloPasswordChangeUnavailable =>
-      'Tällä tilillä on väliaikainen salasana, eikä tätä palvelinta voi muuttaa täällä. Vaihda salasana Silon verkkosovelluksessa ja kirjaudu sitten uudelleen sisään.';
+      'Tällä tilillä on väliaikainen salasana, eikä tämä palvelin salli sen vaihtamista täällä. Vaihda se Silo verkkosovelluksessa ja kirjaudu sitten uudelleen sisään.';
 
   @override
   String get siloPasswordChangedSignInAgain =>
@@ -18423,8 +18423,8 @@ class AppLocalizationsFi extends AppLocalizations {
       minutes,
       locale: localeName,
       other:
-          'Tämä esitys alkoi $minutes muutama minuutti sitten, joten tallenteesta jää alku pois.',
-      one: 'Tämä esitys alkoi minuutti sitten, joten tallenteesta jää alku pois.',
+          'Tämä näytös alkoi $minutes minuuttia sitten, joten tallennus missaa alun.',
+      one: 'Tämä näytös alkoi 1 minuutti sitten, joten tallennus missaa alun.',
     );
     return '$_temp0';
   }
@@ -18512,7 +18512,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String siloCodeSignInInstruction(String address) {
-    return 'Skannaa QR-koodi puhelimellasi tai siirry osoitteeseen $address millä tahansa laitteella, johon olet kirjautunut sisään, ja syötä tämä koodi:';
+    return 'Skannaa QR koodi puhelimellasi tai siirry osoitteeseen $address millä tahansa kirjautuneella laitteella ja syötä tämä koodi:';
   }
 
   @override
@@ -18535,7 +18535,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get siloCodeSignInPasswordChangeRequired =>
-      'Tällä tilillä on väliaikainen salasana. Kirjaudu sisään tällä salasanalla kerran, jotta se vaihdetaan.';
+      'Tällä tilillä on väliaikainen salasana. Kirjaudu sisään salasanalla kerran korvataksesi sen.';
 
   @override
   String get siloApproveSignIn => 'Hyväksy kirjautuminen';
@@ -18559,7 +18559,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String siloNativeOfferMessage(String serverName, String address) {
-    return 'Tämä osoite on $serverName:n Jellyfin-yhteensopiva palvelu. Moonfin voi muodostaa yhteyden Siloon suoraan osoitteessa $address ja käyttää Silon omia ominaisuuksia.';
+    return 'Tämä osoite on $serverName Jellyfin yhteensopiva palvelu. Moonfin voi muodostaa yhteyden Siloon suoraan osoitteessa $address Silon omilla ominaisuuksilla.';
   }
 
   @override
@@ -18574,7 +18574,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get siloServerUpdateRequired =>
-      'Tämä Silo-palvelin on liian vanha tälle Moonfin-versiolle. Päivitä Silo, jotta voit käyttää sitä.';
+      'Tämä Silo palvelin on liian vanha tälle Moonfin versiolle. Päivitä Silo käyttääksesi sitä.';
 
   @override
   String get siloTooManyAttempts =>
@@ -18685,7 +18685,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rommAccountIntro =>
-      'Yhdistä RomM-tilisi, jotta voit pelata omasta RomM-kirjastostasi ja tallentaa pelitilanteesi RomM:ään.';
+      'Yhdistä RomM tilisi pelataksesi omasta RomM kirjastostasi ja pitääksesi tallennuksesi RomMissa.';
 
   @override
   String get rommLinkAccount => 'Yhdistä RomM-tili';
@@ -18716,7 +18716,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rommUnlinkNote =>
-      'Linkityksen poistaminen estää Moonfinia käyttämästä RomM-avainta. Avain säilyy RomM:ssä, kunnes poistat sen sieltä API-tunnisteiden joukosta.';
+      'Linkityksen poistaminen estää Moonfinia käyttämästä RomM avaintasi. Avain pysyy RomM järjestelmässä, kunnes poistat sen sieltä API tunnuksistasi.';
 
   @override
   String get rommUnlink => 'Poista linkki';
@@ -18952,10 +18952,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsLivePreview => 'Reaaliaikainen esikatselu';
 
   @override
-  String get settingsHide => 'Hide settings';
+  String get settingsHide => 'Piilota asetukset';
 
   @override
-  String get settingsShow => 'Show settings';
+  String get settingsShow => 'Näytä asetukset';
 
   @override
   String settingsPreviewShowsOn(String screen) {
@@ -18967,7 +18967,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String settingsPreviewAudioRowsOffInHomeRows(String group, String disabled) {
-    return 'Albumit, artistit ja soittolistat on kaikki poistettu käytöstä. Jos haluat näyttää jonkin näistä, siirry kohtaan Rivit, avaa $group kohdasta$disabled ,ja ota se käyttöön.';
+    return 'Albumit, Artistit ja Äänisoittolistat on poistettu käytöstä. Jos haluat näyttää jonkin niistä, siirry kohtaan Rivit, avaa $group kohdasta $disabled ja ota se käyttöön.';
   }
 
   @override
@@ -18976,7 +18976,7 @@ class AppLocalizationsFi extends AppLocalizations {
     String group,
     String disabled,
   ) {
-    return 'Jos haluat nähdä albumit, artistit tai äänisoittolistat Etusivulla, ota ensin käyttöön $setting Siirry sitten kohtaan Rivit, avaa $group kohdassa $disabled ja ota yksi niistä käyttöön.';
+    return 'Nähdäksesi Albumeja, Artisteja tai Äänisoittolistoja Etusivulla, kytke ensin päälle $setting. Mene sitten Riveille, avaa $group kohdasta $disabled ja kytke yksi päälle.';
   }
 
   @override
@@ -18984,7 +18984,7 @@ class AppLocalizationsFi extends AppLocalizations {
     String group,
     String disabled,
   ) {
-    return 'Kokoelmat rivi on poistettu käytöstä. Jos haluat tuoda sen näkyviin, siirry kohtaan Rivit, avaa $group kohdassa $disabled ja ota se käyttöön.';
+    return 'Kokoelmat rivi on poistettu käytöstä. Näyttääksesi sen siirry kohtaan Rivit, avaa $group kohdan $disabled alta ja ota se käyttöön.';
   }
 
   @override
@@ -18993,7 +18993,7 @@ class AppLocalizationsFi extends AppLocalizations {
     String group,
     String disabled,
   ) {
-    return 'Jos haluat nähdä Kokoelmat-rivin Etusivulla, ota ensin käyttöön $setting. Siirry sitten kohtaan Rivit, avaa $group kohdassa $disabled ja ota se käyttöön.';
+    return 'Nähdäksesi Kokoelmat rivin Etusivulla, kytke ensin päälle $setting. Mene sitten Rivit kohtaan, avaa $group kohdasta $disabled, ja kytke se päälle.';
   }
 
   @override
@@ -19362,7 +19362,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get afterHoursBufferRunPitch =>
-      'Latausnäytön juoksija pääsee vihdoin jonnekin. Kaksinkertaisella hypyllä ja painovoimakäännöllä hän pääsee kattoon.';
+      'Latausnäytön juoksija pääsee vihdoin jonnekin. Kaksoishyppy ja painovoima kääntävät sen kattoon.';
 
   @override
   String get afterHoursBufferRunRemote =>
@@ -19380,7 +19380,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get afterHoursFastForwardPitch =>
-      'Sprintti kolmen aulakäytävän läpi. Hyppää matalien esteiden yli ja muista, että popcorn-kärryt eivät väistä ketään.';
+      'Sprintti kolmen aulakäytävän läpi. Hyppää matalan tavaran yli, ja muista, että popcorniautot eivät väistä ketään.';
 
   @override
   String get afterHoursFastForwardRemote =>
@@ -19398,7 +19398,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get afterHoursCableCrawlPitch =>
-      'Vie HDMI kaapeli televisiokaapin takapuolelle ja kytke se signaaliliitäntään. Jokainen palkki pidentää kaapelia.';
+      'Ohjaa HDMI kaapeli TV kaapin taakse ja kytke signaaliin. Jokainen palkki tekee siitä pidemmän.';
 
   @override
   String get afterHoursCableCrawlRemote =>
@@ -19415,7 +19415,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get afterHoursCaseStackPitch =>
-      'Rakenna hyllyn korkeinen torni Blu-ray-koteloista, joista jokainen on omaa kokoelmaasi kuuluva teos. Se, mikä ulottuu hyllyn reunan yli, leikataan pois, joten aseta ne täsmälleen paikoilleen.';
+      'Rakenna hyllyn korkuinen torni Blu-ray-koteloista, joista jokainen on nimike omasta kirjastostasi. Mikä tahansa reunojen yli roikkuva leikataan pois, joten tähtää ne keskelle.';
 
   @override
   String get afterHoursCaseStackRemote => 'OK keskeyttää tapahtuman.';
@@ -19431,7 +19431,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get afterHoursPixelPurgePitch =>
-      'Huonon koodauksen vuoksi kuva on täynnä ruudullisia häiriöitä, jotka hiipivät hieman alaspäin joka sekunti. Napsauta toistopainiketta hakupalkin kohdalla poistaaksesi ne ennen kuin ne ehtivät sinne.';
+      'Huono enkoodaus jätti kuvaan runsaasti ruutumaisia artefakteja, ja ne valuvat alaspäin joka sekunti hieman. Pomppauta toistopainiketta hakupalkista poistaaksesi ne ennen kuin ne saavuttavat sen.';
 
   @override
   String get afterHoursPixelPurgeRemote =>
@@ -20058,7 +20058,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String sharedDeleteTwo(String first, String second) {
-    return '$first and $second Tämä näkyy myös kohdassa ”Omat tallenteet”. Poistamalla se poistetaan kaikilta.';
+    return '$first ja $second omistavat tämän myös Omat Tallenteet kansiossa. Poistaminen poistaa sen kaikilta.';
   }
 
   @override
@@ -20096,7 +20096,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get showOriginalTitleDetailsDescription =>
-      'Näytä alkuperäinen otsikko yksityiskohtaisilla sivuilla, jos se eroaa lokalisoidusta otsikosta';
+      'Näytä alkuperäinen otsikko yksityissivulla kun se poikkeaa lokalisoidusta otsikosta';
 
   @override
   String get showOriginalTitleLibraryDescription =>
@@ -20437,9 +20437,9 @@ class AppLocalizationsFi extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Mikään vaihtoehto ei vastannut kaikkia vastauksia, joten tässä valinnassa ei oteta huomioon $answers answers.',
+          'Mikään ei vastannut jokaista vastausta, joten tämä valinta ohittaa $answers vastauksesi.',
       one:
-          'Mikään vaihtoehto ei vastannut kaikkia vastauksia, joten tässä valinnassa ei oteta huomioon $answers answer.',
+          'Mikään ei vastannut jokaista vastausta, joten tämä valinta ohittaa $answers vastauksesi.',
     );
     return '$_temp0';
   }
@@ -20517,7 +20517,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get subtitleSyncHint =>
-      'Palvelin kuuntelee ääntä ja synkronoi tekstityksen sen mukaan. Pitkän videon kohdalla tämä voi kestää muutaman minuutin.';
+      'Palvelin kuuntelee ääntä ja siirtää tekstityksiä vastaamaan sitä. Pitkässä videossa tämä voi viedä muutaman minuutin.';
 
   @override
   String get subtitleSyncQueued => 'Odotetaan palvelinta';
