@@ -434,7 +434,8 @@ class HixflixTyping extends StatefulWidget {
 class _HixflixTypingState extends State<HixflixTyping> {
   late final _text = TextEditingController(text: widget.value);
   final _field = GlobalKey<CustomTVTextFieldState>();
-  bool _opened = false;
+  bool _opened = false, _closing = false;
+  String? _said;
 
   @override
   void initState() {
@@ -450,10 +451,20 @@ class _HixflixTypingState extends State<HixflixTyping> {
     super.dispose();
   }
 
-  void _close(String? text) {
-    if (!mounted) return;
-    final route = ModalRoute.of(context);
-    if (route != null && route.isActive) Navigator.of(context).pop(text);
+  /// The keyboard is a page of its own over this one, so this closes once that has gone.
+  Future<void> _close() async {
+    if (_closing) return;
+    _closing = true;
+    for (var i = 0; i < 20; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      if (!mounted) return;
+      final route = ModalRoute.of(context);
+      if (route == null || !route.isActive) return;
+      // The key for the TV's other keyboard closes this one and opens that.
+      if (_field.currentState?.isKeyboardVisible ?? false) break;
+      if (route.isCurrent) return Navigator.of(context).pop(_said);
+    }
+    _closing = false;
   }
 
   @override
@@ -484,13 +495,15 @@ class _HixflixTypingState extends State<HixflixTyping> {
           textFieldType: TextFieldType.other,
           keyboardStyle: GetIt.instance<UserPreferences>().get(UserPreferences.keyboardStyle),
           popParentOnKeyboardClose: false,
-          onFieldSubmitted: _close,
+          onFieldSubmitted: (text) {
+            _said = text;
+            _close();
+          },
           onVisibilityChanged: (visible) {
             if (visible) {
               _opened = true;
             } else if (_opened) {
-              // Submitting closes the keyboard too, and says so in the same moment, so let that go first.
-              Future<void>.delayed(const Duration(milliseconds: 120), () => _close(null));
+              _close();
             }
           },
         ),

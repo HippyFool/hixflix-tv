@@ -93,6 +93,11 @@
   function dress() {
     if (!D.head || !D.body) return;
     if (!$('#hx-css')) { const s = D.createElement('style'); s.id = 'hx-css'; s.textContent = CSS; D.head.append(s); }
+    // The shop's hints talk about a keyboard and mouse.
+    if (D.body.classList.contains('in-shop')) for (const e of $$('em,b')) {
+      if (/^Press E to/.test(e.textContent)) e.textContent = e.textContent.replace('Press E', 'Press OK');
+      else if (/^(Click the floor|Drag)$/.test(e.textContent)) { const t = D.createElement('b'); t.textContent = 'Arrows'; e.parentElement.replaceChildren(t, ' walk. OK picks up a tape. Back goes to the menu.'); }
+    }
     // Switching user is in the TV's own settings, along with who's watching.
     for (const b of $$('button')) if (b.textContent.trim() === 'Log out') b.classList.add('hx-hide');
     for (const b of $$('button.pill-btn,button.sv-big,a[target=_blank]')) {

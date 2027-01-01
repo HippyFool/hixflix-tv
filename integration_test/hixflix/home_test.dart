@@ -81,10 +81,18 @@ void main() {
     await press(LogicalKeyboardKey.select);
     await until(() => find.byType(HixflixTyping).evaluate().isNotEmpty, 'the keyboard never opened');
     await settle(3);
-    Navigator.of(t.element(find.byType(HixflixTyping))).pop('hello');
+    // The highlight starts on Q. Search is at the right, under Delete.
+    await press(LogicalKeyboardKey.select);
+    for (var i = 0; i < 10; i++) {
+      await t.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await settle(1);
+    }
+    await press(LogicalKeyboardKey.arrowDown);
+    await press(LogicalKeyboardKey.select);
+    await until(() => find.byType(HixflixTyping).evaluate().isEmpty, 'the keyboard never closed');
     await settle(3);
     final said = await (await (await HttpClient().getUrl(Uri.parse('$_mock/api/said'))).close()).transform(utf8.decoder).join();
-    expect(jsonDecode(said), contains('hello'));
+    expect(jsonDecode(said), contains('q'));
 
     // Back goes to the menu, and then asks about leaving.
     final navigator = Navigator.of(t.element(find.byType(HixflixHomeScreen)));
