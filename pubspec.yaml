@@ -310,6 +310,7 @@ flutter:
     # pubspec the one place the beta number is written.
     - pubspec.yaml
     - assets/images/
+    - assets/hixflix/
     - assets/icons/
     - assets/icons/ratings/
     - assets/icons/app_icons/

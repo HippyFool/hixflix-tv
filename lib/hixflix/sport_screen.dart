@@ -19,6 +19,13 @@ const sportMuted = Color(0xFF9AA3B2);
 String sportClock(DateTime t) =>
     '${t.hour % 12 == 0 ? 12 : t.hour % 12}:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? 'am' : 'pm'}';
 
+/// Approves a HixFlix sign-in as whoever is signed in to Jellyfin here.
+Future<bool> approveOnThisTv(String code) async {
+  final client = GetIt.instance<MediaServerClient>();
+  if (client.serverType != ServerType.jellyfin) return false;
+  return client.authApi.authorizeQuickConnect(code, userId: GetIt.instance<UserRepository>().currentUser?.id);
+}
+
 /// The Sport page: every channel, with what's on. OK plays one.
 class HixflixSportScreen extends StatefulWidget {
   const HixflixSportScreen({super.key, this.api, this.playerBuilder, this.approve});
@@ -36,8 +43,7 @@ class HixflixSportScreen extends StatefulWidget {
 }
 
 class _HixflixSportScreenState extends State<HixflixSportScreen> {
-  static final _shared = SportApi();
-  late final SportApi _api = widget.api ?? _shared;
+  late final SportApi _api = widget.api ?? SportApi.shared;
   List<SportChannel>? _channels;
   String? _problem;
   bool _signedOut = false;
@@ -75,19 +81,13 @@ class _HixflixSportScreenState extends State<HixflixSportScreen> {
       // Once per visit: the TV vouches for itself, and only if that fails is the password asked for.
       if (!_triedTv) {
         _triedTv = true;
-        if (await _api.signInWithTv(widget.approve ?? _approve)) return mounted ? _load(quiet: quiet) : null;
+        if (await _api.signInWithTv(widget.approve ?? approveOnThisTv)) return mounted ? _load(quiet: quiet) : null;
       }
       if (mounted) setState(() => _signedOut = true);
     } on SportProblem catch (e) {
       // A failed refresh leaves the list that's there alone.
       if (mounted && !quiet) setState(() => _problem = e.message);
     }
-  }
-
-  static Future<bool> _approve(String code) async {
-    final client = GetIt.instance<MediaServerClient>();
-    if (client.serverType != ServerType.jellyfin) return false;
-    return client.authApi.authorizeQuickConnect(code, userId: GetIt.instance<UserRepository>().currentUser?.id);
   }
 
   Future<void> _play(int index) async {
@@ -109,7 +109,7 @@ class _HixflixSportScreenState extends State<HixflixSportScreen> {
     final channels = _channels;
     final Widget body;
     if (_signedOut) {
-      body = _SignIn(
+      body = HixflixSignIn(
         api: _api,
         onDone: () {
           setState(() {
@@ -325,17 +325,21 @@ class SportButton extends StatelessWidget {
   );
 }
 
-class _SignIn extends StatefulWidget {
-  const _SignIn({required this.api, required this.onDone});
+class HixflixSignIn extends StatefulWidget {
+  const HixflixSignIn({super.key, required this.api, required this.onDone, this.title = 'Sign in to Sport', this.onClassic});
 
   final SportApi api;
   final VoidCallback onDone;
+  final String title;
+
+  /// Leaves this for Moonfin's own view.
+  final VoidCallback? onClassic;
 
   @override
-  State<_SignIn> createState() => _SignInState();
+  State<HixflixSignIn> createState() => _HixflixSignInState();
 }
 
-class _SignInState extends State<_SignIn> {
+class _HixflixSignInState extends State<HixflixSignIn> {
   final _name = TextEditingController(text: _currentName()), _password = TextEditingController();
   final _nameFocus = FocusNode(), _passwordFocus = FocusNode(), _buttonFocus = FocusNode();
   bool _busy = false;
@@ -391,9 +395,9 @@ class _SignInState extends State<_SignIn> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 16),
-            const Text(
-              'Sign in to Sport',
-              style: TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.w700),
+            Text(
+              widget.title,
+              style: const TextStyle(fontSize: 24, color: Colors.white, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             const Text(
@@ -416,6 +420,10 @@ class _SignInState extends State<_SignIn> {
             Center(
               child: SportButton(label: _busy ? 'Signing in…' : 'Sign in', focusNode: _buttonFocus, onPressed: _submit),
             ),
+            if (widget.onClassic != null) ...[
+              const SizedBox(height: 12),
+              Center(child: SportButton(label: 'Use the Moonfin view', onPressed: widget.onClassic)),
+            ],
             if (_problem != null)
               Padding(
                 padding: const EdgeInsets.only(top: 16),

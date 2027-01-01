@@ -70,6 +70,9 @@ class Destinations {
   // General
   static const home = '/home';
 
+  /// Moonfin's own Home, when HixFlix's has the usual place.
+  static const classicHome = '/classic-home';
+
   /// The Watch Parties screen, `?code=` joining a room as it opens. Party
   /// pushes and invite links land here.
   static const watchParty = '/watch-party';

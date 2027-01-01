@@ -1538,6 +1538,10 @@ class SessionRepository {
     return Duration(microseconds: ticks ~/ 10);
   }
 
+  /// Plays [itemIds] on this device, just as a Play on TV from a phone would. HixFlix's Home uses it.
+  Future<void> playHere(List<String> itemIds, {int startPositionTicks = 0}) =>
+      _handlePlayMessage(PlayMessage(itemIds: itemIds, startPositionTicks: startPositionTicks));
+
   Future<void> _handlePlayMessage(PlayMessage message) async {
     final serverId = _activeServerId;
     if (serverId == null || message.itemIds.isEmpty) {

@@ -121,6 +121,9 @@ class SportApi {
       ..validateStatus = (_) => true;
   }
 
+  /// The one the app uses, so that Home and the Sport page share a sign-in.
+  static final shared = SportApi();
+
   final Dio _dio;
   final SportSessionStore store;
   String? _cookie;
@@ -156,6 +159,21 @@ class SportApi {
     }
   }
 
+  /// The signed-in session, as a cookie for the HixFlix page.
+  Future<String?> session() async {
+    if (!_loaded) {
+      _cookie = await store.read();
+      _loaded = true;
+    }
+    return _cookie;
+  }
+
+  Future<void> forget() async {
+    _cookie = null;
+    _loaded = true;
+    await store.write(null);
+  }
+
   Future<void> _keep(Response<dynamic> r) async {
     if (r.statusCode != 200) throw SportProblem(_error(r) ?? 'Signing in didn\'t work. Try again in a minute.');
     for (final line in r.headers[HttpHeaders.setCookieHeader] ?? const <String>[]) {
@@ -183,15 +201,10 @@ class SportApi {
   }
 
   Future<Map<dynamic, dynamic>> _get(String path, [Map<String, String>? query]) async {
-    if (!_loaded) {
-      _cookie = await store.read();
-      _loaded = true;
-    }
-    if (_cookie == null) throw const SportSignedOut();
+    if (await session() == null) throw const SportSignedOut();
     final r = await _send('GET', path, query: query);
     if (r.statusCode == 401) {
-      _cookie = null;
-      await store.write(null);
+      await forget();
       throw const SportSignedOut();
     }
     if (r.statusCode == 404) throw const SportProblem('Sport isn\'t turned on for this HixFlix account.');

@@ -74,6 +74,7 @@ import '../screens/livetv/live_tv_recordings_screen.dart';
 import '../screens/livetv/live_tv_schedule_screen.dart';
 import '../screens/livetv/live_tv_screen.dart';
 import '../screens/livetv/live_tv_series_recordings_screen.dart';
+import '../../hixflix/home_screen.dart';
 import '../../hixflix/sport_screen.dart';
 import '../screens/playback/audio_player_screen.dart';
 import '../screens/playback/book_reader_screen.dart';
@@ -354,9 +355,18 @@ final appRouter = GoRouter(
         return Consumer(
           builder: (context, ref, _) => ref.watch(kidsModeProvider)
               ? KidsHomeScreen(key: key)
+              : HixflixHomeScreen.isHome
+              ? HixflixHomeScreen(key: key)
               : HomeScreen(key: key),
         );
       },
+    ),
+    GoRoute(
+      path: Destinations.classicHome,
+      builder: (context, state) => HomeScreen(
+        key: ValueKey('classic ${GetIt.instance<SessionRepository>().activeUserId ?? ''}'),
+        leavesApp: false,
+      ),
     ),
     GoRoute(
       path: Destinations.watchParty,

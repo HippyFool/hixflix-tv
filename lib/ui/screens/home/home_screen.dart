@@ -167,7 +167,10 @@ double classicHomeRowOverlayClipTop({
 }
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.leavesApp = true});
+
+  /// Whether Back here leaves the app. Not when HixFlix is Home and this opened over it.
+  final bool leavesApp;
 
   @visibleForTesting
   static bool showsCalendarSeeAll(HomeRow row, UserPreferences prefs) =>
@@ -183,15 +186,17 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const ResponsiveLayout(
-      mobileBody: _HomeShell(),
-      tvBody: _HomeShell(),
+    return ResponsiveLayout(
+      mobileBody: _HomeShell(leavesApp: leavesApp),
+      tvBody: _HomeShell(leavesApp: leavesApp),
     );
   }
 }
 
 class _HomeShell extends StatefulWidget {
-  const _HomeShell();
+  const _HomeShell({required this.leavesApp});
+
+  final bool leavesApp;
 
   @override
   State<_HomeShell> createState() => _HomeShellState();
@@ -625,7 +630,7 @@ class _HomeShellState extends State<_HomeShell>
     final seasonalFollower = _userPrefs.get(UserPreferences.seasonalFollower);
 
     return PopScope(
-      canPop: false,
+      canPop: !widget.leavesApp,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         _showExitConfirmation(context);
