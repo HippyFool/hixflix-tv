@@ -82,7 +82,8 @@
     .poster.hx-f,.side .hx-f{outline-offset:-1px!important}
     .poster.hx-f{outline:none!important;box-shadow:none!important;transform:scale(1.05);transition:transform .12s}
     .poster.hx-f>*:first-child{outline:3px solid #FFB020;outline-offset:2px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-    input.hx-f{outline:none!important;box-shadow:none!important}label:has(>input.hx-f),.find-bar:has(>input.hx-f),input.hx-f:not(label>input,.find-bar>input){outline:3px solid #FFB020!important;outline-offset:3px;border-radius:14px}
+    input.hx-f{outline:none!important;box-shadow:none!important}input:not([type=checkbox]).hx-f{outline:3px solid #FFB020!important;outline-offset:3px;border-radius:14px}
+    @supports selector(:has(a)){label>input:not([type=checkbox]).hx-f,.find-bar>input:not([type=checkbox]).hx-f{outline:none!important}label:has(>input.hx-f),.find-bar:has(>input.hx-f){outline:3px solid #FFB020!important;outline-offset:3px;border-radius:14px}}
     .sv-wide.hx-f{outline-offset:-3px!important;border-radius:14px}
     .scroller{padding-top:10px!important;margin-top:-10px!important;padding-bottom:12px!important}
     .item.hx-f,.im-root .hx-f{outline-offset:-2px!important}

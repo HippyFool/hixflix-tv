@@ -11,6 +11,53 @@ index 34e9b4e..ffad2de 100644
      <style>
        html, body { margin: 0; padding: 0; background: #000; overflow: hidden; width: 1920px; height: 1080px; }
      </style>
+diff --git a/packaging/tizen/config.xml b/packaging/tizen/config.xml
+index 62e1b1b..1e9d897 100644
+--- a/packaging/tizen/config.xml
++++ b/packaging/tizen/config.xml
+@@ -1,21 +1,21 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://moonfin.org/tizen" version="3.2.0" viewmodes="maximized">
+-    <tizen:application id="MoonfinApp.moonfin" package="MoonfinApp" required_version="3.0"/>
++<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://hixflix.hicklepickle.com/tizen" version="3.2.0" viewmodes="maximized">
++    <tizen:application id="HixFlixApp.hixflix" package="HixFlixApp" required_version="3.0"/>
+     <content src="index.html"/>
+     <tizen:app-control>
+         <tizen:src name="index.html" reload="disable"/>
+         <tizen:operation name="http://samsung.com/appcontrol/operation/eden_resume"/>
+     </tizen:app-control>
+-    <tizen:service id="MoonfinApp.service">
++    <tizen:service id="HixFlixApp.service">
+         <tizen:content src="service/service.js"/>
+-        <tizen:name>moonfin_service</tizen:name>
+-        <tizen:description>Moonfin Smart Hub Preview Handler Service</tizen:description>
++        <tizen:name>hixflix_service</tizen:name>
++        <tizen:description>HixFlix Smart Hub Preview Handler Service</tizen:description>
+         <tizen:metadata key="meta-key" value="meta-value"/>
+         <tizen:category name="http://tizen.org/category/service"/>
+     </tizen:service>
+-    <name>Moonfin</name>
+-    <description>A beautiful Jellyfin media client for Samsung Smart TVs.</description>
+-    <author email="contact@moonfin.org" href="https://github.com/Moonfin-Client/Tizen">Moonfin Contributors</author>
++    <name>HixFlix</name>
++    <description>HixFlix for Samsung TVs, built on Moonfin</description>
++    <author href="https://github.com/HippyFool/hixflix-tv">HixFlix, from Moonfin Contributors</author>
+     <license>MPL-2.0</license>
+     <icon src="icon.png"/>
+     <tizen:profile name="tv-samsung"/>
+diff --git a/packaging/tizen/service/service.js b/packaging/tizen/service/service.js
+index b654aed..3faf825 100644
+--- a/packaging/tizen/service/service.js
++++ b/packaging/tizen/service/service.js
+@@ -4,7 +4,7 @@
+ /* global tizen, webapis, module */
+ 
+ var packageId = tizen.application.getCurrentApplication().appInfo.packageId;
+-var applicationId = packageId + '.moonfin';
++var applicationId = packageId + '.hixflix';
+ var remoteMessagePort;
+ 
+ // A service's own log is hard to get at, so every line also goes to the app.
 diff --git a/packaging/webos/appinfo.json b/packaging/webos/appinfo.json
 index ae07d84..2c4446c 100644
 --- a/packaging/webos/appinfo.json
@@ -98,7 +145,7 @@ index 2364a4b..921a49c 100644
  			"commands": [
  				{
 diff --git a/scripts/package.mjs b/scripts/package.mjs
-index c61ffb4..e012e7b 100644
+index c61ffb4..648b7c7 100644
 --- a/scripts/package.mjs
 +++ b/scripts/package.mjs
 @@ -2,7 +2,7 @@
@@ -106,7 +153,7 @@ index c61ffb4..e012e7b 100644
  //
  // The release flavor (the default) carries the earlier Moonfin TV app's identity from packaging/,
 -// org.moonfin.webos with its Luna service and MoonfinApp.moonfin with its Smart Hub service, so it
-+// com.hicklepickle.hixflix with its Luna service and MoonfinApp.moonfin with its Smart Hub service, so it
++// com.hicklepickle.hixflix with its Luna service and HixFlixApp.hixflix with its Smart Hub service, so it
  // installs over that app and keeps its storage. MOONFIN_FLAVOR=test keeps the side-by-side ids
  // (org.moonfin.solidtv, MnfnSolid1.Moonfin) and "SolidTV" in the title.
  //
@@ -128,6 +175,15 @@ index c61ffb4..e012e7b 100644
    }
    console.log(`${ipk} (${sizeOf(ipk)})`)
  } else {
+@@ -138,7 +138,7 @@ if (target === 'webos') {
+     tool(isWindows ? `"${tizen}"` : tizen, ['package', '-t', 'wgt', '-s', process.env.TIZEN_SIGN_PROFILE || 'Moonfin', '-o', out, '--', dir])
+   }
+   // The TV installer fails silently on a space in the file name.
+-  const wgt = join(out, test ? 'MoonfinSolidTV.wgt' : `Moonfin_Tizen_Regular_v${version}.wgt`)
++  const wgt = join(out, test ? 'MoonfinSolidTV.wgt' : 'hixflix-samsung.wgt')
+   renameSync(join(out, `${name}.wgt`), wgt)
+   console.log(`${wgt} (${sizeOf(wgt)})`)
+ }
 diff --git a/src/App.jsx b/src/App.jsx
 index f39e53a..a73602e 100644
 --- a/src/App.jsx
@@ -332,11 +388,15 @@ index 90b6647..c74d76c 100644
    { path: '/person/:id', component: Details, keepAlive: true },
    { path: '/trailer/:id', component: Trailer },
 diff --git a/src/services/jellyfinApi.js b/src/services/jellyfinApi.js
-index 202a25f..93ef85d 100644
+index 202a25f..a89d9b8 100644
 --- a/src/services/jellyfinApi.js
 +++ b/src/services/jellyfinApi.js
-@@ -20,7 +20,7 @@ const PLATFORM_IDENTITY = {
- 	tizen: {appName: 'Moonfin for Tizen', deviceName: 'Samsung Smart TV', tag: 'tizen'},
+@@ -17,10 +17,10 @@ import {readStudioRow} from '../utils/studioRowSort';
+ const APP_VERSION = packageJson.version;
+ 
+ const PLATFORM_IDENTITY = {
+-	tizen: {appName: 'Moonfin for Tizen', deviceName: 'Samsung Smart TV', tag: 'tizen'},
++	tizen: {appName: 'HixFlix TV', deviceName: 'Samsung Smart TV', tag: 'tizen'},
  	roku: {appName: 'Moonfin for Roku', deviceName: 'Roku', tag: 'roku'},
  	vega: {appName: 'Moonfin for Fire TV', deviceName: 'Fire TV', tag: 'vega'},
 -	webos: {appName: 'Moonfin for webOS', deviceName: 'LG Smart TV', tag: 'webos'},

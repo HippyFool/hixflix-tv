@@ -1,4 +1,4 @@
-// HixFlix for LG TVs. Added to Moonfin on 2027-01-02. MPL-2.0, like the rest of Moonfin for Smart TVs.
+// HixFlix for LG and Samsung TVs. Added to Moonfin on 2027-01-02. MPL-2.0, like the rest of Moonfin for Smart TVs.
 // What's behind the HixFlix page on Home: a spinner until it's there, or what to do when it isn't coming.
 import { Show, onMount } from 'solid-js'
 import Ring from '../ui/components/Ring.jsx'

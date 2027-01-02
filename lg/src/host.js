@@ -1,8 +1,9 @@
-// HixFlix for LG TVs. Added to Moonfin on 2027-01-02. MPL-2.0, like the rest of Moonfin for Smart TVs.
+// HixFlix for LG and Samsung TVs. Added to Moonfin on 2027-01-02. MPL-2.0, like the rest of Moonfin for Smart TVs.
 //
 // Home is the HixFlix web app in a frame over the canvas. Its lg.js and tv.js work the remote, and ask here for what the
 // page can't do: signing in as whoever is signed in on this TV, and playing, which is Moonfin's player.
 import { createSignal } from 'solid-js'
+import { isTizen } from '../platform.js'
 import { api } from '../services/jellyfinApi.js'
 import { keepScreenOn } from '../services/video.js'
 import { releasePlayer } from '../services/remoteControl.js'
@@ -38,8 +39,12 @@ const say = (m) => frame && frame.contentWindow && frame.contentWindow.postMessa
 
 // The page is laid out 960 wide and drawn twice that size. A live channel gets the whole screen at its real size, so the
 // TV's video layer has nothing to scale.
+// Browsers from before 2021 get the size of a doubled frame wrong, so there the page always has the whole screen and
+// doubles itself, which its name tells it to do. Samsung's don't always say which Chrome they are, so this asks for a
+// feature that came after them.
+const doublesItself = !(window.CSS && window.CSS.supports('aspect-ratio', '1'))
 const layOut = () => {
-  const full = sport
+  const full = sport || doublesItself
   frame.style.cssText =
     `position:fixed;left:0;top:0;border:0;z-index:10;background:#0B0E14;transform-origin:0 0;` +
     (full ? 'width:1920px;height:1080px;' : 'width:960px;height:540px;transform:scale(2);') +
@@ -77,6 +82,7 @@ export const open = () => {
   setState('opening')
   frame = document.createElement('iframe')
   frame.setAttribute('allow', 'autoplay; fullscreen; encrypted-media')
+  if (doublesItself) frame.name = 'hixflix-big'
   frame.src = HIXFLIX_URL + '/lg'
   layOut()
   document.body.appendChild(frame)
@@ -142,8 +148,10 @@ const play = async (id) => {
 }
 
 // YouTube's own app plays trailers.
+const noYouTube = () => say({ do: 'say', words: "YouTube didn't open. Check that its app is on this TV." })
 const trailer = (url) => {
   const id = (/[?&]v=([\w-]{6,20})/.exec(url) || /(?:youtu\.be|embed)\/([\w-]{6,20})/.exec(url) || [])[1]
+  if (id && isTizen() && window.tizen) return samsungTrailer(id)
   if (!id || !window.PalmServiceBridge) return say({ do: 'say', words: "That trailer can't play on this TV." })
   const bridge = new window.PalmServiceBridge()
   bridge.onservicecallback = (msg) => {
@@ -153,12 +161,23 @@ const trailer = (url) => {
     } catch (e) {
       // treated as a failed call
     }
-    if (!ok) say({ do: 'say', words: "YouTube didn't open. Check that its app is on this TV." })
+    if (!ok) noYouTube()
   }
   bridge.call(
     'luna://com.webos.applicationManager/launch',
     JSON.stringify({ id: 'youtube.leanback.v4', params: { contentTarget: `https://www.youtube.com/tv?v=${id}` } }),
   )
+}
+// Samsung hands an app a deep link as PAYLOAD. YouTube's id is the same on every Samsung TV.
+const samsungTrailer = (id) => {
+  try {
+    const { application, ApplicationControl, ApplicationControlData } = window.tizen
+    const data = [new ApplicationControlData('PAYLOAD', [JSON.stringify({ values: `v=${id}` })])]
+    const view = new ApplicationControl('http://tizen.org/appcontrol/operation/view', null, null, null, data)
+    application.launchAppControl(view, '111299001912', () => {}, noYouTube)
+  } catch (e) {
+    noYouTube()
+  }
 }
 
 const onSport = (on) => {
