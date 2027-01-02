@@ -1,0 +1,24 @@
+# Builds HixFlix for LG TVs and puts it beside the Google TV app on the "test" release.
+name: HixFlix LG TV
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['lg/**', '.github/workflows/hixflix-lg.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - run: lg/build.sh
+      - run: |
+          ls -l lg/out && sha256sum lg/out/hixflix-lg.ipk
+          gh release upload test lg/out/hixflix-lg.ipk --clobber

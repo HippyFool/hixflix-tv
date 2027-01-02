@@ -5,7 +5,10 @@
 (() => {
   'use strict';
   if (window.HX) return;
+  // The LG app shows this page in a frame, and puts its own way of calling back in HXHOST (its lg.js runs first).
+  const host = window.HXHOST;
   const D = document, tell = (m) => {
+    if (host) return host.tell(m);
     const app = window.flutter_inappwebview;
     if (app && app.callHandler) app.callHandler('hixflix', m); else addEventListener('flutterInAppWebViewPlatformReady', () => window.flutter_inappwebview.callHandler('hixflix', m), { once: true });
   };
@@ -135,6 +138,7 @@
   // A sheet on top keeps the highlight inside it.
   const spots = () => { const s = sheet(); return $$(CAN, s || D.body).filter((el) => (s || !el.closest('.sheet-bg')) && usable(el)); };
   const rail = (el) => el && el.closest('.side');
+  const textBox = (el) => el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit|color|file)$/.test(el.type));
 
   let at = null, last = null, lastMain = null, lastKey = 0;
   // Until the remote is used on a page or sheet, the highlight keeps to its first thing while the rest is still loading.
@@ -144,7 +148,8 @@
     if (at && at !== el) at.classList.remove('hx-f');
     at = el; if (!el) return;
     el.classList.add('hx-f');
-    try { el.focus({ preventScroll: true }); } catch { /* not focusable, the highlight is enough */ }
+    // An LG TV opens its keyboard for any text box that has the focus.
+    if (host && textBox(el)) { if (D.activeElement) D.activeElement.blur(); } else try { el.focus({ preventScroll: true }); } catch { /* not focusable, the highlight is enough */ }
     reveal(el, quick);
     last = { r: box(el), key: keyOf(el), sheet: !!sheet(), rail: !!rail(el) };
     if (!rail(el) && !sheet()) lastMain = el;
@@ -267,7 +272,7 @@
   function press() {
     const el = settle(); if (!el) return false;
     if (el.tagName === 'SELECT') { choose(el); return true; }
-    if (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit|color|file)$/.test(el.type))) {
+    if (textBox(el)) {
       typing = el;
       tell({ do: 'type', label: words(el), value: el.value, kind: el.tagName === 'TEXTAREA' ? 'long' : el.type === 'number' || el.inputMode === 'numeric' ? 'number' : el.type === 'password' ? 'password' : 'text' });
       return true;
@@ -338,8 +343,8 @@
     }, 50);
   };
   // The page is laid out for a screen 960 wide, whatever the TV calls its size.
-  function size() { const w = window.outerWidth || innerWidth; if (w && Math.abs(w - 960) > 20 && D.documentElement) D.documentElement.style.zoom = String(w / 960); }
+  function size() { if (host) return; const w = window.outerWidth || innerWidth; if (w && Math.abs(w - 960) > 20 && D.documentElement) D.documentElement.style.zoom = String(w / 960); }
   const start = () => { size(); dress(); new MutationObserver(changed).observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'disabled'] }); changed(); };
   if (D.body) start(); else addEventListener('DOMContentLoaded', start);
-  window.HX = { key, back, typed, resume };
+  window.HX = { key, back, typed, resume, press: (el) => { mark(el, true); press(); } };
 })();

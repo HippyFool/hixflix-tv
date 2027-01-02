@@ -28,3 +28,7 @@ There are no passwords or server keys in this repository, and none may be added:
 `main` began as a copy of Moonfin commit `803fa84aa1d7430baaa34bcc39607b0d849bedbd`, in one commit and without its history or its `.github` folder.
 For a newer one: diff that commit against the new one in a Moonfin clone, apply it here, then update the commit id in this file.
 Our changes outside `lib/hixflix/` are small on purpose: the two menus, the router, `playHere` in the session repository, `leavesApp` on Moonfin's Home, `build.gradle.kts`, the app title and the pictures.
+
+## LG TVs
+
+The LG version is separate, in [`lg/`](lg/README.md). It shares `assets/hixflix/tv.js`, which the HixFlix server also keeps a copy of.
